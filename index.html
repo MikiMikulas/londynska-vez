@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Londýnská věž (ToL) – digitální verze</title>
+  <meta name="description" content="Digitální verze testu Londýnská věž (Shalliceova verze) pro tablet a prohlížeč.">
+  <style>
+    :root {
+      --ink: #1f2933; --muted: #5b6773; --bg: #f1f3f5; --surface: #fff;
+      --primary: #1f6f78; --primary-ink: #fff; --line: #d3d9df; --soft: #e4e8ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    main { max-width: 1040px; margin: 0 auto; padding: 56px 24px 72px; }
+    h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
+    h2 { font-size: 1.35rem; margin: 56px 0 16px; }
+    p.lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 28px; max-width: 46em; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 14px;
+      font-weight: 650; text-decoration: none; font-size: 1.05rem; border: 1px solid transparent;
+    }
+    .btn.primary { background: var(--primary); color: var(--primary-ink); }
+    .btn.secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
+    .btn:hover { filter: brightness(0.96); }
+    .btn small { font-weight: 400; opacity: 0.8; font-size: 0.85rem; }
+    .hero-img {
+      display: block; width: 100%; margin-top: 36px; border-radius: 18px;
+      border: 1px solid var(--line); background: var(--surface);
+    }
+    ul.features { padding: 0; margin: 0; list-style: none; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    ul.features li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+    ul.features b { display: block; margin-bottom: 4px; }
+    ul.features span { color: var(--muted); font-size: 0.97rem; }
+    .gallery { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { padding: 10px 14px 12px; color: var(--muted); font-size: 0.93rem; }
+    .note { background: var(--soft); border-radius: 14px; padding: 18px 20px; color: var(--muted); font-size: 0.95rem; }
+    .note b { color: var(--ink); }
+    footer { margin-top: 56px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 18px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Londýnská věž (ToL)</h1>
+  <p class="lead">
+    Digitální verze testu Londýnská věž (Shalliceova verze) pro tablet a prohlížeč.
+    Proband přesouvá koule prstem stejně jako u skutečné pomůcky. Aplikace měří časy,
+    zaznamenává všechny tahy a pokusy a spočítá skóre.
+  </p>
+
+  <div class="actions">
+    <a class="btn primary" href="app/">Spustit v prohlížeči</a>
+    <a class="btn secondary" href="https://github.com/MikiMikulas/londynska-vez/releases/latest/download/LondynskaVez.apk">
+      Stáhnout pro Android <small>(APK)</small>
+    </a>
+  </div>
+
+  <img class="hero-img" src="img/tazeni.png" alt="Přesouvání koule po kolíku na tabletu">
+
+  <h2>Co aplikace umí</h2>
+  <ul class="features">
+    <li><b>Ovládání jako skutečná pomůcka</b><span>Lze vzít jen horní kouli. Ta se vysune po kolíku nahoru a teprve pak jde přenést na jiný kolík.</span></li>
+    <li><b>Průběh podle manuálu</b><span>Výchozí uspořádání, pravidla, cvičná úloha a 12 úloh s předepsaným počtem tahů.</span></li>
+    <li><b>Přesné měření</b><span>Čas plánování, provedení a celkový čas každého pokusu, časy všech tahů.</span></li>
+    <li><b>Automatické skórování</b><span>Skóre SH2 a KR včetně váženého skóru podle českých norem.</span></li>
+    <li><b>Kompletní záznam</b><span>Export do CSV (otevře se v Excelu) a JSON se všemi pokusy a tahy.</span></li>
+    <li><b>Předchozí probandi</b><span>Přehled otestovaných osob chráněný heslem, s detailem pokusů a tahů.</span></li>
+  </ul>
+
+  <h2>Ukázky</h2>
+  <div class="gallery">
+    <figure><img src="img/uvod.png" alt="Úvodní stránka" loading="lazy"><figcaption>Úvodní stránka</figcaption></figure>
+    <figure><img src="img/zadani.png" alt="Okno před úlohou" loading="lazy"><figcaption>Okno před úlohou – cíl a počet tahů</figcaption></figure>
+    <figure><img src="img/splneno.png" alt="Úloha splněna" loading="lazy"><figcaption>Splněná úloha</figcaption></figure>
+    <figure><img src="img/vysledky.png" alt="Výsledky" loading="lazy"><figcaption>Výsledky a skóre (ukázková data)</figcaption></figure>
+    <figure><img src="img/detail.png" alt="Detail pokusů" loading="lazy"><figcaption>Detail pokusů a tahů (ukázková data)</figcaption></figure>
+  </div>
+
+  <h2>Instalace na Android tablet</h2>
+  <p>Stáhněte soubor APK přímo v tabletu, otevřete ho a povolte instalaci z tohoto zdroje. Výsledky se ukládají v tabletu do složky aplikace <code>ToL_vysledky</code>.</p>
+
+  <div class="note">
+    <b>Webová verze</b> běží přímo v prohlížeči (myší i dotykem). Výsledky se ukládají jen v prohlížeči, ve výsledcích je proto tlačítko <b>Stáhnout CSV</b>.
+    Aplikace slouží jako pomůcka pro odborníky. Interpretace výsledků patří do rukou kvalifikovaného psychologa.
+  </div>
+
+  <footer>Londýnská věž – digitální verze 2.0</footer>
+</main>
+</body>
+</html>
