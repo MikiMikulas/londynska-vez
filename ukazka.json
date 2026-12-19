@@ -1,29 +1,100 @@
 {
- "verze_aplikace": "2.1",
+ "verze_aplikace": "2.2",
  "id_probanda": "Ukázka",
  "vek": "45",
  "pohlavi": "žena",
  "zahajeno": "2026-12-19 10:02:11",
- "ukonceno": "2026-12-19 10:14:37",
+ "ukonceno": "2026-12-19 10:16:37",
  "dokonceno": true,
  "zarizeni": "ukázková data",
- "kontrola_barev_provedena": false,
+ "kontrola_barev_provedena": true,
  "testovaci_rezim": false,
  "ukonceno_predcasne": false,
  "kontrola_barev": {
-  "uloha": "",
-  "cislo": 0,
+  "uloha": "Výchozí uspořádání",
+  "cislo": -1,
   "skorovano": false,
   "limit_tahu": 0,
   "spravna_odpoved": "",
-  "vyreseno": false,
-  "vyreseno_v_pokusu": 0,
+  "vyreseno": true,
+  "vyreseno_v_pokusu": 1,
   "ukonceno_pravidlem": false,
   "preskoceno": false,
-  "celkovy_cas_ulohy_s": 0.0,
+  "celkovy_cas_ulohy_s": 18.278,
   "body_SH2": 0,
   "body_KR": 0,
-  "pokusy": []
+  "pokusy": [
+   {
+    "pokus": 1,
+    "cas_planovani_s": 3.088,
+    "cas_provedeni_s": 15.19,
+    "celkovy_cas_s": 18.278,
+    "pocet_tahu": 5,
+    "postup": "M-2/Z-3/M-1/Č-3/M-2",
+    "vysledek": "sestaveno",
+    "uspech": true,
+    "tahy": [
+     {
+      "poradi": 1,
+      "tah": "M-2",
+      "koule": "modrá",
+      "z_koliku": 3,
+      "na_kolik": 2,
+      "cas_zvednuti_s": 3.088,
+      "cas_polozeni_s": 4.525,
+      "doba_tahu_s": 1.437,
+      "pauza_pred_tahem_s": 3.088
+     },
+     {
+      "poradi": 2,
+      "tah": "Z-3",
+      "koule": "zelená",
+      "z_koliku": 1,
+      "na_kolik": 3,
+      "cas_zvednuti_s": 5.772,
+      "cas_polozeni_s": 7.493,
+      "doba_tahu_s": 1.721,
+      "pauza_pred_tahem_s": 1.247
+     },
+     {
+      "poradi": 3,
+      "tah": "M-1",
+      "koule": "modrá",
+      "z_koliku": 2,
+      "na_kolik": 1,
+      "cas_zvednuti_s": 8.914,
+      "cas_polozeni_s": 10.609,
+      "doba_tahu_s": 1.695,
+      "pauza_pred_tahem_s": 1.421
+     },
+     {
+      "poradi": 4,
+      "tah": "Č-3",
+      "koule": "červená",
+      "z_koliku": 2,
+      "na_kolik": 3,
+      "cas_zvednuti_s": 12.38,
+      "cas_polozeni_s": 14.334,
+      "doba_tahu_s": 1.954,
+      "pauza_pred_tahem_s": 1.771
+     },
+     {
+      "poradi": 5,
+      "tah": "M-2",
+      "koule": "modrá",
+      "z_koliku": 1,
+      "na_kolik": 2,
+      "cas_zvednuti_s": 16.178,
+      "cas_polozeni_s": 18.278,
+      "doba_tahu_s": 2.1,
+      "pauza_pred_tahem_s": 1.844
+     }
+    ],
+    "zvednuti_bez_tahu": [],
+    "doteky_spodni_koule_s": [],
+    "doteky_bez_vysunuti_s": []
+   }
+  ]
  },
  "cvicna_uloha": {
   "uloha": "Cvičná úloha",
@@ -35,15 +106,15 @@
   "vyreseno_v_pokusu": 1,
   "ukonceno_pravidlem": false,
   "preskoceno": false,
-  "celkovy_cas_ulohy_s": 11.941,
+  "celkovy_cas_ulohy_s": 10.454,
   "body_SH2": 0,
   "body_KR": 0,
   "pokusy": [
    {
     "pokus": 1,
-    "cas_planovani_s": 4.197,
-    "cas_provedeni_s": 7.744,
-    "celkovy_cas_s": 11.941,
+    "cas_planovani_s": 3.2,
+    "cas_provedeni_s": 7.254,
+    "celkovy_cas_s": 10.454,
     "pocet_tahu": 3,
     "postup": "Č-1/Z-2/Č-3",
     "vysledek": "vyřešeno",
@@ -55,10 +126,10 @@
       "koule": "červená",
       "z_koliku": 3,
       "na_kolik": 1,
-      "cas_zvednuti_s": 4.197,
-      "cas_polozeni_s": 5.711,
-      "doba_tahu_s": 1.513,
-      "pauza_pred_tahem_s": 4.197
+      "cas_zvednuti_s": 3.2,
+      "cas_polozeni_s": 4.411,
+      "doba_tahu_s": 1.211,
+      "pauza_pred_tahem_s": 3.2
      },
      {
       "poradi": 2,
@@ -66,10 +137,10 @@
       "koule": "zelená",
       "z_koliku": 3,
       "na_kolik": 2,
-      "cas_zvednuti_s": 6.411,
-      "cas_polozeni_s": 8.492,
-      "doba_tahu_s": 2.081,
-      "pauza_pred_tahem_s": 0.701
+      "cas_zvednuti_s": 5.973,
+      "cas_polozeni_s": 7.955,
+      "doba_tahu_s": 1.982,
+      "pauza_pred_tahem_s": 1.562
      },
      {
       "poradi": 3,
@@ -77,10 +148,10 @@
       "koule": "červená",
       "z_koliku": 1,
       "na_kolik": 3,
-      "cas_zvednuti_s": 9.851,
-      "cas_polozeni_s": 11.941,
-      "doba_tahu_s": 2.091,
-      "pauza_pred_tahem_s": 1.359
+      "cas_zvednuti_s": 9.03,
+      "cas_polozeni_s": 10.454,
+      "doba_tahu_s": 1.424,
+      "pauza_pred_tahem_s": 1.075
      }
     ],
     "zvednuti_bez_tahu": [],
@@ -100,15 +171,15 @@
    "vyreseno_v_pokusu": 1,
    "ukonceno_pravidlem": false,
    "preskoceno": false,
-   "celkovy_cas_ulohy_s": 11.029,
+   "celkovy_cas_ulohy_s": 9.107,
    "body_SH2": 3,
    "body_KR": 3,
    "pokusy": [
     {
      "pokus": 1,
-     "cas_planovani_s": 6.251,
-     "cas_provedeni_s": 4.778,
-     "celkovy_cas_s": 11.029,
+     "cas_planovani_s": 4.488,
+     "cas_provedeni_s": 4.619,
+     "celkovy_cas_s": 9.107,
      "pocet_tahu": 2,
      "postup": "Č-1/Z-2",
      "vysledek": "vyřešeno",
@@ -120,10 +191,10 @@
        "koule": "červená",
        "z_koliku": 3,
        "na_kolik": 1,
-       "cas_zvednuti_s": 6.251,
-       "cas_polozeni_s": 7.807,
-       "doba_tahu_s": 1.555,
-       "pauza_pred_tahem_s": 6.251
+       "cas_zvednuti_s": 4.488,
+       "cas_polozeni_s": 6.048,
+       "doba_tahu_s": 1.56,
+       "pauza_pred_tahem_s": 4.488
       },
       {
        "poradi": 2,
@@ -131,10 +202,10 @@
        "koule": "zelená",
        "z_koliku": 3,
        "na_kolik": 2,
-       "cas_zvednuti_s": 9.964,
-       "cas_polozeni_s": 11.029,
-       "doba_tahu_s": 1.065,
-       "pauza_pred_tahem_s": 2.157
+       "cas_zvednuti_s": 7.388,
+       "cas_polozeni_s": 9.107,
+       "doba_tahu_s": 1.719,
+       "pauza_pred_tahem_s": 1.34
       }
      ],
      "zvednuti_bez_tahu": [],
@@ -153,15 +224,15 @@
    "vyreseno_v_pokusu": 1,
    "ukonceno_pravidlem": false,
    "preskoceno": false,
-   "celkovy_cas_ulohy_s": 11.31,
+   "celkovy_cas_ulohy_s": 12.523,
    "body_SH2": 3,
    "body_KR": 3,
    "pokusy": [
     {
      "pokus": 1,
-     "cas_planovani_s": 8.08,
-     "cas_provedeni_s": 3.23,
-     "celkovy_cas_s": 11.31,
+     "cas_planovani_s": 6.361,
+     "cas_provedeni_s": 6.162,
+     "celkovy_cas_s": 12.523,
      "pocet_tahu": 2,
      "postup": "M-1/Č-2",
      "vysledek": "vyřešeno",
@@ -173,10 +244,10 @@
        "koule": "modrá",
        "z_koliku": 2,
        "na_kolik": 1,
-       "cas_zvednuti_s": 8.08,
-       "cas_polozeni_s": 9.485,
-       "doba_tahu_s": 1.405,
-       "pauza_pred_tahem_s": 8.08
+       "cas_zvednuti_s": 7.47,
+       "cas_polozeni_s": 8.959,
+       "doba_tahu_s": 1.489,
+       "pauza_pred_tahem_s": 7.47
       },
       {
        "poradi": 2,
@@ -184,15 +255,19 @@
        "koule": "červená",
        "z_koliku": 3,
        "na_kolik": 2,
-       "cas_zvednuti_s": 10.145,
-       "cas_polozeni_s": 11.31,
-       "doba_tahu_s": 1.165,
-       "pauza_pred_tahem_s": 0.66
+       "cas_zvednuti_s": 10.541,
+       "cas_polozeni_s": 12.523,
+       "doba_tahu_s": 1.981,
+       "pauza_pred_tahem_s": 1.582
       }
      ],
      "zvednuti_bez_tahu": [],
-     "doteky_spodni_koule_s": [],
-     "doteky_bez_vysunuti_s": []
+     "doteky_spodni_koule_s": [
+      6.813
+     ],
+     "doteky_bez_vysunuti_s": [
+      6.361
+     ]
     }
    ]
   },
@@ -206,57 +281,61 @@
    "vyreseno_v_pokusu": 1,
    "ukonceno_pravidlem": false,
    "preskoceno": false,
-   "celkovy_cas_ulohy_s": 12.259,
+   "celkovy_cas_ulohy_s": 10.102,
    "body_SH2": 3,
    "body_KR": 3,
    "pokusy": [
     {
      "pokus": 1,
-     "cas_planovani_s": 4.505,
-     "cas_provedeni_s": 7.754,
-     "celkovy_cas_s": 12.259,
+     "cas_planovani_s": 2.347,
+     "cas_provedeni_s": 7.755,
+     "celkovy_cas_s": 10.102,
      "pocet_tahu": 3,
-     "postup": "M-1/Č-2/M-3",
+     "postup": "Č-1/M-3/Č-2",
      "vysledek": "vyřešeno",
      "uspech": true,
      "tahy": [
       {
        "poradi": 1,
-       "tah": "M-1",
-       "koule": "modrá",
-       "z_koliku": 2,
+       "tah": "Č-1",
+       "koule": "červená",
+       "z_koliku": 3,
        "na_kolik": 1,
-       "cas_zvednuti_s": 4.505,
-       "cas_polozeni_s": 6.648,
-       "doba_tahu_s": 2.143,
-       "pauza_pred_tahem_s": 4.505
+       "cas_zvednuti_s": 3.087,
+       "cas_polozeni_s": 4.411,
+       "doba_tahu_s": 1.324,
+       "pauza_pred_tahem_s": 3.087
       },
       {
        "poradi": 2,
-       "tah": "Č-2",
-       "koule": "červená",
-       "z_koliku": 3,
-       "na_kolik": 2,
-       "cas_zvednuti_s": 7.373,
-       "cas_polozeni_s": 9.187,
-       "doba_tahu_s": 1.814,
-       "pauza_pred_tahem_s": 0.725
+       "tah": "M-3",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 5.757,
+       "cas_polozeni_s": 7.039,
+       "doba_tahu_s": 1.282,
+       "pauza_pred_tahem_s": 1.346
       },
       {
        "poradi": 3,
-       "tah": "M-3",
-       "koule": "modrá",
+       "tah": "Č-2",
+       "koule": "červená",
        "z_koliku": 1,
-       "na_kolik": 3,
-       "cas_zvednuti_s": 10.737,
-       "cas_polozeni_s": 12.259,
-       "doba_tahu_s": 1.521,
-       "pauza_pred_tahem_s": 1.55
+       "na_kolik": 2,
+       "cas_zvednuti_s": 7.991,
+       "cas_polozeni_s": 10.102,
+       "doba_tahu_s": 2.111,
+       "pauza_pred_tahem_s": 0.952
       }
      ],
      "zvednuti_bez_tahu": [],
-     "doteky_spodni_koule_s": [],
-     "doteky_bez_vysunuti_s": []
+     "doteky_spodni_koule_s": [
+      7.447
+     ],
+     "doteky_bez_vysunuti_s": [
+      2.347
+     ]
     }
    ]
   },
@@ -270,15 +349,15 @@
    "vyreseno_v_pokusu": 1,
    "ukonceno_pravidlem": false,
    "preskoceno": false,
-   "celkovy_cas_ulohy_s": 12.167,
+   "celkovy_cas_ulohy_s": 8.588,
    "body_SH2": 3,
    "body_KR": 3,
    "pokusy": [
     {
      "pokus": 1,
-     "cas_planovani_s": 6.06,
-     "cas_provedeni_s": 6.107,
-     "celkovy_cas_s": 12.167,
+     "cas_planovani_s": 2.458,
+     "cas_provedeni_s": 6.13,
+     "celkovy_cas_s": 8.588,
      "pocet_tahu": 3,
      "postup": "M-1/Č-2/M-2",
      "vysledek": "vyřešeno",
@@ -290,10 +369,10 @@
        "koule": "modrá",
        "z_koliku": 2,
        "na_kolik": 1,
-       "cas_zvednuti_s": 6.06,
-       "cas_polozeni_s": 7.148,
-       "doba_tahu_s": 1.088,
-       "pauza_pred_tahem_s": 6.06
+       "cas_zvednuti_s": 2.458,
+       "cas_polozeni_s": 3.396,
+       "doba_tahu_s": 0.939,
+       "pauza_pred_tahem_s": 2.458
       },
       {
        "poradi": 2,
@@ -301,10 +380,10 @@
        "koule": "červená",
        "z_koliku": 3,
        "na_kolik": 2,
-       "cas_zvednuti_s": 7.656,
-       "cas_polozeni_s": 8.944,
-       "doba_tahu_s": 1.288,
-       "pauza_pred_tahem_s": 0.507
+       "cas_zvednuti_s": 4.697,
+       "cas_polozeni_s": 5.975,
+       "doba_tahu_s": 1.278,
+       "pauza_pred_tahem_s": 1.301
       },
       {
        "poradi": 3,
@@ -312,10 +391,10 @@
        "koule": "modrá",
        "z_koliku": 1,
        "na_kolik": 2,
-       "cas_zvednuti_s": 10.569,
-       "cas_polozeni_s": 12.167,
-       "doba_tahu_s": 1.599,
-       "pauza_pred_tahem_s": 1.625
+       "cas_zvednuti_s": 6.482,
+       "cas_polozeni_s": 8.588,
+       "doba_tahu_s": 2.105,
+       "pauza_pred_tahem_s": 0.507
       }
      ],
      "zvednuti_bez_tahu": [],
@@ -334,15 +413,15 @@
    "vyreseno_v_pokusu": 1,
    "ukonceno_pravidlem": false,
    "preskoceno": false,
-   "celkovy_cas_ulohy_s": 15.449,
-   "body_SH2": 2,
+   "celkovy_cas_ulohy_s": 10.107,
+   "body_SH2": 3,
    "body_KR": 3,
    "pokusy": [
     {
      "pokus": 1,
-     "cas_planovani_s": 4.542,
-     "cas_provedeni_s": 10.907,
-     "celkovy_cas_s": 15.449,
+     "cas_planovani_s": 2.288,
+     "cas_provedeni_s": 7.819,
+     "celkovy_cas_s": 10.107,
      "pocet_tahu": 4,
      "postup": "Č-2/Z-1/Č-3/Z-3",
      "vysledek": "vyřešeno",
@@ -354,10 +433,10 @@
        "koule": "červená",
        "z_koliku": 3,
        "na_kolik": 2,
-       "cas_zvednuti_s": 4.542,
-       "cas_polozeni_s": 6.362,
-       "doba_tahu_s": 1.82,
-       "pauza_pred_tahem_s": 4.542
+       "cas_zvednuti_s": 2.288,
+       "cas_polozeni_s": 3.924,
+       "doba_tahu_s": 1.636,
+       "pauza_pred_tahem_s": 2.288
       },
       {
        "poradi": 2,
@@ -365,10 +444,10 @@
        "koule": "zelená",
        "z_koliku": 3,
        "na_kolik": 1,
-       "cas_zvednuti_s": 7.577,
-       "cas_polozeni_s": 8.997,
-       "doba_tahu_s": 1.42,
-       "pauza_pred_tahem_s": 1.216
+       "cas_zvednuti_s": 4.641,
+       "cas_polozeni_s": 5.946,
+       "doba_tahu_s": 1.305,
+       "pauza_pred_tahem_s": 0.717
       },
       {
        "poradi": 3,
@@ -376,10 +455,10 @@
        "koule": "červená",
        "z_koliku": 2,
        "na_kolik": 3,
-       "cas_zvednuti_s": 10.827,
-       "cas_polozeni_s": 12.806,
-       "doba_tahu_s": 1.979,
-       "pauza_pred_tahem_s": 1.83
+       "cas_zvednuti_s": 6.37,
+       "cas_polozeni_s": 7.445,
+       "doba_tahu_s": 1.075,
+       "pauza_pred_tahem_s": 0.424
       },
       {
        "poradi": 4,
@@ -387,10 +466,10 @@
        "koule": "zelená",
        "z_koliku": 1,
        "na_kolik": 3,
-       "cas_zvednuti_s": 13.645,
-       "cas_polozeni_s": 15.449,
-       "doba_tahu_s": 1.804,
-       "pauza_pred_tahem_s": 0.839
+       "cas_zvednuti_s": 8.976,
+       "cas_polozeni_s": 10.107,
+       "doba_tahu_s": 1.131,
+       "pauza_pred_tahem_s": 1.531
       }
      ],
      "zvednuti_bez_tahu": [],
@@ -406,18 +485,55 @@
    "limit_tahu": 4,
    "spravna_odpoved": "M-1/Č-2/Z-2/M-3",
    "vyreseno": true,
-   "vyreseno_v_pokusu": 1,
+   "vyreseno_v_pokusu": 2,
    "ukonceno_pravidlem": false,
    "preskoceno": false,
-   "celkovy_cas_ulohy_s": 17.797,
+   "celkovy_cas_ulohy_s": 23.409,
    "body_SH2": 2,
-   "body_KR": 3,
+   "body_KR": 2,
    "pokusy": [
     {
      "pokus": 1,
-     "cas_planovani_s": 5.914,
-     "cas_provedeni_s": 11.884,
-     "celkovy_cas_s": 17.797,
+     "cas_planovani_s": 3.049,
+     "cas_provedeni_s": 4.287,
+     "celkovy_cas_s": 7.336,
+     "pocet_tahu": 2,
+     "postup": "M-1/M-2",
+     "vysledek": "restart probandem",
+     "uspech": false,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "M-1",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 3.049,
+       "cas_polozeni_s": 4.1,
+       "doba_tahu_s": 1.051,
+       "pauza_pred_tahem_s": 3.049
+      },
+      {
+       "poradi": 2,
+       "tah": "M-2",
+       "koule": "modrá",
+       "z_koliku": 1,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 5.173,
+       "cas_polozeni_s": 7.336,
+       "doba_tahu_s": 2.162,
+       "pauza_pred_tahem_s": 1.073
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": []
+    },
+    {
+     "pokus": 2,
+     "cas_planovani_s": 6.419,
+     "cas_provedeni_s": 9.654,
+     "celkovy_cas_s": 16.073,
      "pocet_tahu": 4,
      "postup": "M-1/Č-2/Z-2/M-3",
      "vysledek": "vyřešeno",
@@ -429,10 +545,10 @@
        "koule": "modrá",
        "z_koliku": 2,
        "na_kolik": 1,
-       "cas_zvednuti_s": 5.914,
-       "cas_polozeni_s": 8.139,
-       "doba_tahu_s": 2.225,
-       "pauza_pred_tahem_s": 5.914
+       "cas_zvednuti_s": 6.419,
+       "cas_polozeni_s": 7.831,
+       "doba_tahu_s": 1.413,
+       "pauza_pred_tahem_s": 6.419
       },
       {
        "poradi": 2,
@@ -440,10 +556,10 @@
        "koule": "červená",
        "z_koliku": 3,
        "na_kolik": 2,
-       "cas_zvednuti_s": 9.852,
-       "cas_polozeni_s": 11.255,
-       "doba_tahu_s": 1.403,
-       "pauza_pred_tahem_s": 1.713
+       "cas_zvednuti_s": 9.598,
+       "cas_polozeni_s": 11.784,
+       "doba_tahu_s": 2.186,
+       "pauza_pred_tahem_s": 1.767
       },
       {
        "poradi": 3,
@@ -451,10 +567,10 @@
        "koule": "zelená",
        "z_koliku": 3,
        "na_kolik": 2,
-       "cas_zvednuti_s": 13.419,
-       "cas_polozeni_s": 14.585,
-       "doba_tahu_s": 1.165,
-       "pauza_pred_tahem_s": 2.164
+       "cas_zvednuti_s": 12.526,
+       "cas_polozeni_s": 13.853,
+       "doba_tahu_s": 1.328,
+       "pauza_pred_tahem_s": 0.742
       },
       {
        "poradi": 4,
@@ -462,14 +578,16 @@
        "koule": "modrá",
        "z_koliku": 1,
        "na_kolik": 3,
-       "cas_zvednuti_s": 15.737,
-       "cas_polozeni_s": 17.797,
-       "doba_tahu_s": 2.06,
-       "pauza_pred_tahem_s": 1.153
+       "cas_zvednuti_s": 15.153,
+       "cas_polozeni_s": 16.073,
+       "doba_tahu_s": 0.92,
+       "pauza_pred_tahem_s": 1.3
       }
      ],
      "zvednuti_bez_tahu": [],
-     "doteky_spodni_koule_s": [],
+     "doteky_spodni_koule_s": [
+      14.727
+     ],
      "doteky_bez_vysunuti_s": []
     }
    ]
@@ -481,88 +599,18 @@
    "limit_tahu": 4,
    "spravna_odpoved": "Č-2/Z-1/Č-3/M-3",
    "vyreseno": true,
-   "vyreseno_v_pokusu": 2,
+   "vyreseno_v_pokusu": 1,
    "ukonceno_pravidlem": false,
    "preskoceno": false,
-   "celkovy_cas_ulohy_s": 37.29,
-   "body_SH2": 1,
-   "body_KR": 2,
+   "celkovy_cas_ulohy_s": 12.613,
+   "body_SH2": 3,
+   "body_KR": 3,
    "pokusy": [
     {
      "pokus": 1,
-     "cas_planovani_s": 3.488,
-     "cas_provedeni_s": 14.568,
-     "celkovy_cas_s": 18.056,
-     "pocet_tahu": 5,
-     "postup": "M-3/M-2/Č-1/Z-2/Č-3",
-     "vysledek": "vyřešeno s překročením počtu tahů",
-     "uspech": false,
-     "tahy": [
-      {
-       "poradi": 1,
-       "tah": "M-3",
-       "koule": "modrá",
-       "z_koliku": 2,
-       "na_kolik": 3,
-       "cas_zvednuti_s": 3.488,
-       "cas_polozeni_s": 5.172,
-       "doba_tahu_s": 1.685,
-       "pauza_pred_tahem_s": 3.488
-      },
-      {
-       "poradi": 2,
-       "tah": "M-2",
-       "koule": "modrá",
-       "z_koliku": 3,
-       "na_kolik": 2,
-       "cas_zvednuti_s": 5.643,
-       "cas_polozeni_s": 7.579,
-       "doba_tahu_s": 1.936,
-       "pauza_pred_tahem_s": 0.471
-      },
-      {
-       "poradi": 3,
-       "tah": "Č-1",
-       "koule": "červená",
-       "z_koliku": 3,
-       "na_kolik": 1,
-       "cas_zvednuti_s": 9.355,
-       "cas_polozeni_s": 11.157,
-       "doba_tahu_s": 1.802,
-       "pauza_pred_tahem_s": 1.776
-      },
-      {
-       "poradi": 4,
-       "tah": "Z-2",
-       "koule": "zelená",
-       "z_koliku": 3,
-       "na_kolik": 2,
-       "cas_zvednuti_s": 13.133,
-       "cas_polozeni_s": 14.572,
-       "doba_tahu_s": 1.439,
-       "pauza_pred_tahem_s": 1.976
-      },
-      {
-       "poradi": 5,
-       "tah": "Č-3",
-       "koule": "červená",
-       "z_koliku": 1,
-       "na_kolik": 3,
-       "cas_zvednuti_s": 16.224,
-       "cas_polozeni_s": 18.056,
-       "doba_tahu_s": 1.832,
-       "pauza_pred_tahem_s": 1.652
-      }
-     ],
-     "zvednuti_bez_tahu": [],
-     "doteky_spodni_koule_s": [],
-     "doteky_bez_vysunuti_s": []
-    },
-    {
-     "pokus": 2,
-     "cas_planovani_s": 5.465,
-     "cas_provedeni_s": 12.189,
-     "celkovy_cas_s": 17.655,
+     "cas_planovani_s": 4.028,
+     "cas_provedeni_s": 8.585,
+     "celkovy_cas_s": 12.613,
      "pocet_tahu": 4,
      "postup": "Č-2/Z-1/Č-3/M-3",
      "vysledek": "vyřešeno",
@@ -574,10 +622,10 @@
        "koule": "červená",
        "z_koliku": 3,
        "na_kolik": 2,
-       "cas_zvednuti_s": 5.465,
-       "cas_polozeni_s": 7.641,
-       "doba_tahu_s": 2.176,
-       "pauza_pred_tahem_s": 5.465
+       "cas_zvednuti_s": 4.028,
+       "cas_polozeni_s": 6.01,
+       "doba_tahu_s": 1.982,
+       "pauza_pred_tahem_s": 4.028
       },
       {
        "poradi": 2,
@@ -585,10 +633,10 @@
        "koule": "zelená",
        "z_koliku": 3,
        "na_kolik": 1,
-       "cas_zvednuti_s": 9.742,
-       "cas_polozeni_s": 11.405,
-       "doba_tahu_s": 1.664,
-       "pauza_pred_tahem_s": 2.1
+       "cas_zvednuti_s": 6.627,
+       "cas_polozeni_s": 7.931,
+       "doba_tahu_s": 1.304,
+       "pauza_pred_tahem_s": 0.617
       },
       {
        "poradi": 3,
@@ -596,10 +644,10 @@
        "koule": "červená",
        "z_koliku": 2,
        "na_kolik": 3,
-       "cas_zvednuti_s": 13.001,
-       "cas_polozeni_s": 14.086,
-       "doba_tahu_s": 1.085,
-       "pauza_pred_tahem_s": 1.595
+       "cas_zvednuti_s": 8.696,
+       "cas_polozeni_s": 9.802,
+       "doba_tahu_s": 1.106,
+       "pauza_pred_tahem_s": 0.765
       },
       {
        "poradi": 4,
@@ -607,10 +655,10 @@
        "koule": "modrá",
        "z_koliku": 2,
        "na_kolik": 3,
-       "cas_zvednuti_s": 15.749,
-       "cas_polozeni_s": 17.655,
-       "doba_tahu_s": 1.906,
-       "pauza_pred_tahem_s": 1.663
+       "cas_zvednuti_s": 11.209,
+       "cas_polozeni_s": 12.613,
+       "doba_tahu_s": 1.405,
+       "pauza_pred_tahem_s": 1.407
       }
      ],
      "zvednuti_bez_tahu": [],
@@ -629,15 +677,15 @@
    "vyreseno_v_pokusu": 1,
    "ukonceno_pravidlem": false,
    "preskoceno": false,
-   "celkovy_cas_ulohy_s": 18.66,
+   "celkovy_cas_ulohy_s": 15.528,
    "body_SH2": 2,
    "body_KR": 3,
    "pokusy": [
     {
      "pokus": 1,
-     "cas_planovani_s": 8.955,
-     "cas_provedeni_s": 9.705,
-     "celkovy_cas_s": 18.66,
+     "cas_planovani_s": 4.654,
+     "cas_provedeni_s": 10.874,
+     "celkovy_cas_s": 15.528,
      "pocet_tahu": 4,
      "postup": "M-1/Č-2/M-2/Z-1",
      "vysledek": "vyřešeno",
@@ -649,10 +697,10 @@
        "koule": "modrá",
        "z_koliku": 2,
        "na_kolik": 1,
-       "cas_zvednuti_s": 8.955,
-       "cas_polozeni_s": 11.106,
-       "doba_tahu_s": 2.151,
-       "pauza_pred_tahem_s": 8.955
+       "cas_zvednuti_s": 4.978,
+       "cas_polozeni_s": 6.209,
+       "doba_tahu_s": 1.232,
+       "pauza_pred_tahem_s": 4.978
       },
       {
        "poradi": 2,
@@ -660,10 +708,10 @@
        "koule": "červená",
        "z_koliku": 3,
        "na_kolik": 2,
-       "cas_zvednuti_s": 12.018,
-       "cas_polozeni_s": 13.558,
-       "doba_tahu_s": 1.54,
-       "pauza_pred_tahem_s": 0.912
+       "cas_zvednuti_s": 7.793,
+       "cas_polozeni_s": 9.869,
+       "doba_tahu_s": 2.076,
+       "pauza_pred_tahem_s": 1.584
       },
       {
        "poradi": 3,
@@ -671,10 +719,10 @@
        "koule": "modrá",
        "z_koliku": 1,
        "na_kolik": 2,
-       "cas_zvednuti_s": 15.162,
-       "cas_polozeni_s": 16.193,
-       "doba_tahu_s": 1.032,
-       "pauza_pred_tahem_s": 1.604
+       "cas_zvednuti_s": 11.055,
+       "cas_polozeni_s": 13.225,
+       "doba_tahu_s": 2.17,
+       "pauza_pred_tahem_s": 1.186
       },
       {
        "poradi": 4,
@@ -682,15 +730,17 @@
        "koule": "zelená",
        "z_koliku": 3,
        "na_kolik": 1,
-       "cas_zvednuti_s": 17.424,
-       "cas_polozeni_s": 18.66,
-       "doba_tahu_s": 1.235,
-       "pauza_pred_tahem_s": 1.231
+       "cas_zvednuti_s": 13.827,
+       "cas_polozeni_s": 15.528,
+       "doba_tahu_s": 1.701,
+       "pauza_pred_tahem_s": 0.602
       }
      ],
      "zvednuti_bez_tahu": [],
      "doteky_spodni_koule_s": [],
-     "doteky_bez_vysunuti_s": []
+     "doteky_bez_vysunuti_s": [
+      4.654
+     ]
     }
    ]
   },
@@ -701,66 +751,177 @@
    "limit_tahu": 5,
    "spravna_odpoved": "(Č-1/Z-2) nebo (Č-2/Z-1)/Č-3/Z-3/M-3",
    "vyreseno": true,
-   "vyreseno_v_pokusu": 1,
+   "vyreseno_v_pokusu": 2,
    "ukonceno_pravidlem": false,
    "preskoceno": false,
-   "celkovy_cas_ulohy_s": 15.76,
-   "body_SH2": 2,
-   "body_KR": 3,
+   "celkovy_cas_ulohy_s": 47.837,
+   "body_SH2": 1,
+   "body_KR": 2,
    "pokusy": [
     {
      "pokus": 1,
-     "cas_planovani_s": 3.261,
-     "cas_provedeni_s": 12.499,
-     "celkovy_cas_s": 15.76,
+     "cas_planovani_s": 3.168,
+     "cas_provedeni_s": 24.134,
+     "celkovy_cas_s": 27.302,
+     "pocet_tahu": 7,
+     "postup": "Č-2/Č-3/Č-2/Z-1/Č-3/Z-3/M-3",
+     "vysledek": "vyřešeno s překročením počtu tahů",
+     "uspech": false,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "Č-2",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 4.756,
+       "cas_polozeni_s": 5.885,
+       "doba_tahu_s": 1.129,
+       "pauza_pred_tahem_s": 4.756
+      },
+      {
+       "poradi": 2,
+       "tah": "Č-3",
+       "koule": "červená",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 6.875,
+       "cas_polozeni_s": 8.246,
+       "doba_tahu_s": 1.371,
+       "pauza_pred_tahem_s": 0.99
+      },
+      {
+       "poradi": 3,
+       "tah": "Č-2",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 10.072,
+       "cas_polozeni_s": 11.87,
+       "doba_tahu_s": 1.799,
+       "pauza_pred_tahem_s": 1.826
+      },
+      {
+       "poradi": 4,
+       "tah": "Z-1",
+       "koule": "zelená",
+       "z_koliku": 3,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 15.03,
+       "cas_polozeni_s": 16.336,
+       "doba_tahu_s": 1.305,
+       "pauza_pred_tahem_s": 3.16
+      },
+      {
+       "poradi": 5,
+       "tah": "Č-3",
+       "koule": "červená",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 18.843,
+       "cas_polozeni_s": 21.042,
+       "doba_tahu_s": 2.199,
+       "pauza_pred_tahem_s": 2.507
+      },
+      {
+       "poradi": 6,
+       "tah": "Z-3",
+       "koule": "zelená",
+       "z_koliku": 1,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 21.563,
+       "cas_polozeni_s": 23.633,
+       "doba_tahu_s": 2.07,
+       "pauza_pred_tahem_s": 0.521
+      },
+      {
+       "poradi": 7,
+       "tah": "M-3",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 25.212,
+       "cas_polozeni_s": 27.302,
+       "doba_tahu_s": 2.09,
+       "pauza_pred_tahem_s": 1.579
+      }
+     ],
+     "zvednuti_bez_tahu": [
+      {
+       "koule": "modrá",
+       "kolik": 2,
+       "cas_zvednuti_s": 3.168,
+       "cas_vraceni_s": 4.414
+      },
+      {
+       "koule": "zelená",
+       "kolik": 3,
+       "cas_zvednuti_s": 13.205,
+       "cas_vraceni_s": 14.48
+      },
+      {
+       "koule": "červená",
+       "kolik": 2,
+       "cas_zvednuti_s": 16.789,
+       "cas_vraceni_s": 18.32
+      }
+     ],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": []
+    },
+    {
+     "pokus": 2,
+     "cas_planovani_s": 7.935,
+     "cas_provedeni_s": 12.6,
+     "celkovy_cas_s": 20.535,
      "pocet_tahu": 5,
-     "postup": "Č-1/Z-2/Č-3/Z-3/M-3",
+     "postup": "Č-2/Z-1/Č-3/Z-3/M-3",
      "vysledek": "vyřešeno",
      "uspech": true,
      "tahy": [
       {
        "poradi": 1,
-       "tah": "Č-1",
+       "tah": "Č-2",
        "koule": "červená",
        "z_koliku": 3,
-       "na_kolik": 1,
-       "cas_zvednuti_s": 3.261,
-       "cas_polozeni_s": 4.344,
-       "doba_tahu_s": 1.083,
-       "pauza_pred_tahem_s": 3.261
+       "na_kolik": 2,
+       "cas_zvednuti_s": 7.935,
+       "cas_polozeni_s": 9.377,
+       "doba_tahu_s": 1.442,
+       "pauza_pred_tahem_s": 7.935
       },
       {
        "poradi": 2,
-       "tah": "Z-2",
+       "tah": "Z-1",
        "koule": "zelená",
        "z_koliku": 3,
-       "na_kolik": 2,
-       "cas_zvednuti_s": 6.126,
-       "cas_polozeni_s": 7.308,
-       "doba_tahu_s": 1.181,
-       "pauza_pred_tahem_s": 1.783
+       "na_kolik": 1,
+       "cas_zvednuti_s": 11.042,
+       "cas_polozeni_s": 12.755,
+       "doba_tahu_s": 1.712,
+       "pauza_pred_tahem_s": 1.665
       },
       {
        "poradi": 3,
        "tah": "Č-3",
        "koule": "červená",
-       "z_koliku": 1,
+       "z_koliku": 2,
        "na_kolik": 3,
-       "cas_zvednuti_s": 8.153,
-       "cas_polozeni_s": 9.701,
-       "doba_tahu_s": 1.547,
-       "pauza_pred_tahem_s": 0.846
+       "cas_zvednuti_s": 13.766,
+       "cas_polozeni_s": 14.771,
+       "doba_tahu_s": 1.004,
+       "pauza_pred_tahem_s": 1.011
       },
       {
        "poradi": 4,
        "tah": "Z-3",
        "koule": "zelená",
-       "z_koliku": 2,
+       "z_koliku": 1,
        "na_kolik": 3,
-       "cas_zvednuti_s": 11.669,
-       "cas_polozeni_s": 12.782,
-       "doba_tahu_s": 1.113,
-       "pauza_pred_tahem_s": 1.969
+       "cas_zvednuti_s": 16.194,
+       "cas_polozeni_s": 18.04,
+       "doba_tahu_s": 1.847,
+       "pauza_pred_tahem_s": 1.423
       },
       {
        "poradi": 5,
@@ -768,10 +929,10 @@
        "koule": "modrá",
        "z_koliku": 2,
        "na_kolik": 3,
-       "cas_zvednuti_s": 13.991,
-       "cas_polozeni_s": 15.76,
-       "doba_tahu_s": 1.769,
-       "pauza_pred_tahem_s": 1.209
+       "cas_zvednuti_s": 19.062,
+       "cas_polozeni_s": 20.535,
+       "doba_tahu_s": 1.473,
+       "pauza_pred_tahem_s": 1.022
       }
      ],
      "zvednuti_bez_tahu": [],
@@ -787,99 +948,18 @@
    "limit_tahu": 5,
    "spravna_odpoved": "Č-2/Z-1/Č-3/M-3/Z-3",
    "vyreseno": true,
-   "vyreseno_v_pokusu": 2,
+   "vyreseno_v_pokusu": 1,
    "ukonceno_pravidlem": false,
    "preskoceno": false,
-   "celkovy_cas_ulohy_s": 46.087,
-   "body_SH2": 1,
-   "body_KR": 2,
+   "celkovy_cas_ulohy_s": 22.823,
+   "body_SH2": 2,
+   "body_KR": 3,
    "pokusy": [
     {
      "pokus": 1,
-     "cas_planovani_s": 8.242,
-     "cas_provedeni_s": 16.537,
-     "celkovy_cas_s": 24.779,
-     "pocet_tahu": 6,
-     "postup": "Č-2/Z-1/Č-3/Z-2/Č-1/Z-3",
-     "vysledek": "vyřešeno s překročením počtu tahů",
-     "uspech": false,
-     "tahy": [
-      {
-       "poradi": 1,
-       "tah": "Č-2",
-       "koule": "červená",
-       "z_koliku": 3,
-       "na_kolik": 2,
-       "cas_zvednuti_s": 8.242,
-       "cas_polozeni_s": 10.389,
-       "doba_tahu_s": 2.147,
-       "pauza_pred_tahem_s": 8.242
-      },
-      {
-       "poradi": 2,
-       "tah": "Z-1",
-       "koule": "zelená",
-       "z_koliku": 3,
-       "na_kolik": 1,
-       "cas_zvednuti_s": 12.344,
-       "cas_polozeni_s": 13.734,
-       "doba_tahu_s": 1.39,
-       "pauza_pred_tahem_s": 1.955
-      },
-      {
-       "poradi": 3,
-       "tah": "Č-3",
-       "koule": "červená",
-       "z_koliku": 2,
-       "na_kolik": 3,
-       "cas_zvednuti_s": 14.881,
-       "cas_polozeni_s": 16.384,
-       "doba_tahu_s": 1.502,
-       "pauza_pred_tahem_s": 1.148
-      },
-      {
-       "poradi": 4,
-       "tah": "Z-2",
-       "koule": "zelená",
-       "z_koliku": 1,
-       "na_kolik": 2,
-       "cas_zvednuti_s": 18.375,
-       "cas_polozeni_s": 20.716,
-       "doba_tahu_s": 2.341,
-       "pauza_pred_tahem_s": 1.992
-      },
-      {
-       "poradi": 5,
-       "tah": "Č-1",
-       "koule": "červená",
-       "z_koliku": 3,
-       "na_kolik": 1,
-       "cas_zvednuti_s": 21.388,
-       "cas_polozeni_s": 22.634,
-       "doba_tahu_s": 1.247,
-       "pauza_pred_tahem_s": 0.672
-      },
-      {
-       "poradi": 6,
-       "tah": "Z-3",
-       "koule": "zelená",
-       "z_koliku": 2,
-       "na_kolik": 3,
-       "cas_zvednuti_s": 23.452,
-       "cas_polozeni_s": 24.779,
-       "doba_tahu_s": 1.327,
-       "pauza_pred_tahem_s": 0.818
-      }
-     ],
-     "zvednuti_bez_tahu": [],
-     "doteky_spodni_koule_s": [],
-     "doteky_bez_vysunuti_s": []
-    },
-    {
-     "pokus": 2,
-     "cas_planovani_s": 6.329,
-     "cas_provedeni_s": 13.494,
-     "celkovy_cas_s": 19.823,
+     "cas_planovani_s": 10.611,
+     "cas_provedeni_s": 12.212,
+     "celkovy_cas_s": 22.823,
      "pocet_tahu": 5,
      "postup": "Č-2/Z-1/Č-3/M-3/Z-3",
      "vysledek": "vyřešeno",
@@ -891,10 +971,10 @@
        "koule": "červená",
        "z_koliku": 3,
        "na_kolik": 2,
-       "cas_zvednuti_s": 6.329,
-       "cas_polozeni_s": 7.697,
-       "doba_tahu_s": 1.368,
-       "pauza_pred_tahem_s": 6.329
+       "cas_zvednuti_s": 11.875,
+       "cas_polozeni_s": 13.683,
+       "doba_tahu_s": 1.808,
+       "pauza_pred_tahem_s": 11.875
       },
       {
        "poradi": 2,
@@ -902,10 +982,10 @@
        "koule": "zelená",
        "z_koliku": 3,
        "na_kolik": 1,
-       "cas_zvednuti_s": 8.105,
-       "cas_polozeni_s": 9.691,
-       "doba_tahu_s": 1.587,
-       "pauza_pred_tahem_s": 0.407
+       "cas_zvednuti_s": 14.878,
+       "cas_polozeni_s": 16.111,
+       "doba_tahu_s": 1.233,
+       "pauza_pred_tahem_s": 1.195
       },
       {
        "poradi": 3,
@@ -913,10 +993,10 @@
        "koule": "červená",
        "z_koliku": 2,
        "na_kolik": 3,
-       "cas_zvednuti_s": 10.756,
-       "cas_polozeni_s": 12.549,
-       "doba_tahu_s": 1.793,
-       "pauza_pred_tahem_s": 1.065
+       "cas_zvednuti_s": 16.529,
+       "cas_polozeni_s": 17.692,
+       "doba_tahu_s": 1.163,
+       "pauza_pred_tahem_s": 0.418
       },
       {
        "poradi": 4,
@@ -924,10 +1004,10 @@
        "koule": "modrá",
        "z_koliku": 2,
        "na_kolik": 3,
-       "cas_zvednuti_s": 14.664,
-       "cas_polozeni_s": 16.631,
-       "doba_tahu_s": 1.967,
-       "pauza_pred_tahem_s": 2.116
+       "cas_zvednuti_s": 18.364,
+       "cas_polozeni_s": 19.838,
+       "doba_tahu_s": 1.475,
+       "pauza_pred_tahem_s": 0.672
       },
       {
        "poradi": 5,
@@ -935,15 +1015,19 @@
        "koule": "zelená",
        "z_koliku": 1,
        "na_kolik": 3,
-       "cas_zvednuti_s": 17.959,
-       "cas_polozeni_s": 19.823,
-       "doba_tahu_s": 1.865,
-       "pauza_pred_tahem_s": 1.328
+       "cas_zvednuti_s": 21.665,
+       "cas_polozeni_s": 22.823,
+       "doba_tahu_s": 1.158,
+       "pauza_pred_tahem_s": 1.827
       }
      ],
      "zvednuti_bez_tahu": [],
-     "doteky_spodni_koule_s": [],
-     "doteky_bez_vysunuti_s": []
+     "doteky_spodni_koule_s": [
+      11.286
+     ],
+     "doteky_bez_vysunuti_s": [
+      10.611
+     ]
     }
    ]
   },
@@ -954,18 +1038,160 @@
    "limit_tahu": 5,
    "spravna_odpoved": "M-1/Č-2/Z-2/M-3/Z-3",
    "vyreseno": true,
-   "vyreseno_v_pokusu": 1,
+   "vyreseno_v_pokusu": 3,
    "ukonceno_pravidlem": false,
    "preskoceno": false,
-   "celkovy_cas_ulohy_s": 21.312,
-   "body_SH2": 2,
-   "body_KR": 3,
+   "celkovy_cas_ulohy_s": 55.823,
+   "body_SH2": 1,
+   "body_KR": 1,
    "pokusy": [
     {
      "pokus": 1,
-     "cas_planovani_s": 6.895,
-     "cas_provedeni_s": 14.417,
-     "celkovy_cas_s": 21.312,
+     "cas_planovani_s": 2.749,
+     "cas_provedeni_s": 19.643,
+     "celkovy_cas_s": 22.392,
+     "pocet_tahu": 7,
+     "postup": "M-3/M-2/M-1/Č-2/Z-2/M-3/Z-3",
+     "vysledek": "vyřešeno s překročením počtu tahů",
+     "uspech": false,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "M-3",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 2.749,
+       "cas_polozeni_s": 4.574,
+       "doba_tahu_s": 1.825,
+       "pauza_pred_tahem_s": 2.749
+      },
+      {
+       "poradi": 2,
+       "tah": "M-2",
+       "koule": "modrá",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 6.494,
+       "cas_polozeni_s": 7.979,
+       "doba_tahu_s": 1.486,
+       "pauza_pred_tahem_s": 1.92
+      },
+      {
+       "poradi": 3,
+       "tah": "M-1",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 8.82,
+       "cas_polozeni_s": 10.533,
+       "doba_tahu_s": 1.713,
+       "pauza_pred_tahem_s": 0.841
+      },
+      {
+       "poradi": 4,
+       "tah": "Č-2",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 11.723,
+       "cas_polozeni_s": 13.9,
+       "doba_tahu_s": 2.177,
+       "pauza_pred_tahem_s": 1.19
+      },
+      {
+       "poradi": 5,
+       "tah": "Z-2",
+       "koule": "zelená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 15.024,
+       "cas_polozeni_s": 16.714,
+       "doba_tahu_s": 1.69,
+       "pauza_pred_tahem_s": 1.124
+      },
+      {
+       "poradi": 6,
+       "tah": "M-3",
+       "koule": "modrá",
+       "z_koliku": 1,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 18.199,
+       "cas_polozeni_s": 19.943,
+       "doba_tahu_s": 1.744,
+       "pauza_pred_tahem_s": 1.485
+      },
+      {
+       "poradi": 7,
+       "tah": "Z-3",
+       "koule": "zelená",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 21.245,
+       "cas_polozeni_s": 22.392,
+       "doba_tahu_s": 1.147,
+       "pauza_pred_tahem_s": 1.302
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": []
+    },
+    {
+     "pokus": 2,
+     "cas_planovani_s": 7.412,
+     "cas_provedeni_s": 5.981,
+     "celkovy_cas_s": 13.393,
+     "pocet_tahu": 3,
+     "postup": "Č-1/M-3/M-2",
+     "vysledek": "restart probandem",
+     "uspech": false,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "Č-1",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 7.767,
+       "cas_polozeni_s": 9.146,
+       "doba_tahu_s": 1.379,
+       "pauza_pred_tahem_s": 7.767
+      },
+      {
+       "poradi": 2,
+       "tah": "M-3",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 9.671,
+       "cas_polozeni_s": 10.903,
+       "doba_tahu_s": 1.233,
+       "pauza_pred_tahem_s": 0.525
+      },
+      {
+       "poradi": 3,
+       "tah": "M-2",
+       "koule": "modrá",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 12.446,
+       "cas_polozeni_s": 13.393,
+       "doba_tahu_s": 0.947,
+       "pauza_pred_tahem_s": 1.543
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": [
+      7.412
+     ]
+    },
+    {
+     "pokus": 3,
+     "cas_planovani_s": 7.246,
+     "cas_provedeni_s": 12.792,
+     "celkovy_cas_s": 20.038,
      "pocet_tahu": 5,
      "postup": "M-1/Č-2/Z-2/M-3/Z-3",
      "vysledek": "vyřešeno",
@@ -977,10 +1203,10 @@
        "koule": "modrá",
        "z_koliku": 2,
        "na_kolik": 1,
-       "cas_zvednuti_s": 6.895,
-       "cas_polozeni_s": 7.971,
-       "doba_tahu_s": 1.076,
-       "pauza_pred_tahem_s": 6.895
+       "cas_zvednuti_s": 7.246,
+       "cas_polozeni_s": 8.796,
+       "doba_tahu_s": 1.551,
+       "pauza_pred_tahem_s": 7.246
       },
       {
        "poradi": 2,
@@ -988,10 +1214,10 @@
        "koule": "červená",
        "z_koliku": 3,
        "na_kolik": 2,
-       "cas_zvednuti_s": 9.99,
-       "cas_polozeni_s": 12.082,
-       "doba_tahu_s": 2.092,
-       "pauza_pred_tahem_s": 2.019
+       "cas_zvednuti_s": 10.791,
+       "cas_polozeni_s": 12.601,
+       "doba_tahu_s": 1.81,
+       "pauza_pred_tahem_s": 1.995
       },
       {
        "poradi": 3,
@@ -999,10 +1225,10 @@
        "koule": "zelená",
        "z_koliku": 3,
        "na_kolik": 2,
-       "cas_zvednuti_s": 14.056,
-       "cas_polozeni_s": 16.173,
-       "doba_tahu_s": 2.117,
-       "pauza_pred_tahem_s": 1.974
+       "cas_zvednuti_s": 13.359,
+       "cas_polozeni_s": 14.763,
+       "doba_tahu_s": 1.404,
+       "pauza_pred_tahem_s": 0.758
       },
       {
        "poradi": 4,
@@ -1010,10 +1236,10 @@
        "koule": "modrá",
        "z_koliku": 1,
        "na_kolik": 3,
-       "cas_zvednuti_s": 17.279,
-       "cas_polozeni_s": 18.838,
-       "doba_tahu_s": 1.559,
-       "pauza_pred_tahem_s": 1.106
+       "cas_zvednuti_s": 15.884,
+       "cas_polozeni_s": 16.793,
+       "doba_tahu_s": 0.909,
+       "pauza_pred_tahem_s": 1.121
       },
       {
        "poradi": 5,
@@ -1021,10 +1247,10 @@
        "koule": "zelená",
        "z_koliku": 2,
        "na_kolik": 3,
-       "cas_zvednuti_s": 19.424,
-       "cas_polozeni_s": 21.312,
-       "doba_tahu_s": 1.888,
-       "pauza_pred_tahem_s": 0.586
+       "cas_zvednuti_s": 18.073,
+       "cas_polozeni_s": 20.038,
+       "doba_tahu_s": 1.965,
+       "pauza_pred_tahem_s": 1.28
       }
      ],
      "zvednuti_bez_tahu": [],
@@ -1040,88 +1266,55 @@
    "limit_tahu": 5,
    "spravna_odpoved": "M-1/Č-2/(Z-2/M-3/Z-1) nebo (M-2/Z-1/M-3)",
    "vyreseno": true,
-   "vyreseno_v_pokusu": 3,
+   "vyreseno_v_pokusu": 4,
    "ukonceno_pravidlem": false,
    "preskoceno": false,
-   "celkovy_cas_ulohy_s": 56.334,
-   "body_SH2": 1,
-   "body_KR": 1,
+   "celkovy_cas_ulohy_s": 79.483,
+   "body_SH2": 0,
+   "body_KR": 0,
    "pokusy": [
     {
      "pokus": 1,
-     "cas_planovani_s": 2.905,
-     "cas_provedeni_s": 11.557,
-     "celkovy_cas_s": 14.461,
-     "pocet_tahu": 6,
-     "postup": "Č-2/Z-1/Č-3/M-3/Z-3/Z-2",
-     "vysledek": "vyřešeno s překročením počtu tahů",
+     "cas_planovani_s": 2.544,
+     "cas_provedeni_s": 6.948,
+     "celkovy_cas_s": 9.492,
+     "pocet_tahu": 3,
+     "postup": "M-1/M-3/M-2",
+     "vysledek": "restart probandem",
      "uspech": false,
      "tahy": [
       {
        "poradi": 1,
-       "tah": "Č-2",
-       "koule": "červená",
-       "z_koliku": 3,
-       "na_kolik": 2,
-       "cas_zvednuti_s": 2.905,
-       "cas_polozeni_s": 3.999,
-       "doba_tahu_s": 1.094,
-       "pauza_pred_tahem_s": 2.905
+       "tah": "M-1",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 2.544,
+       "cas_polozeni_s": 3.605,
+       "doba_tahu_s": 1.061,
+       "pauza_pred_tahem_s": 2.544
       },
       {
        "poradi": 2,
-       "tah": "Z-1",
-       "koule": "zelená",
-       "z_koliku": 3,
-       "na_kolik": 1,
-       "cas_zvednuti_s": 4.775,
-       "cas_polozeni_s": 6.002,
-       "doba_tahu_s": 1.227,
-       "pauza_pred_tahem_s": 0.776
+       "tah": "M-3",
+       "koule": "modrá",
+       "z_koliku": 1,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 4.393,
+       "cas_polozeni_s": 5.695,
+       "doba_tahu_s": 1.303,
+       "pauza_pred_tahem_s": 0.788
       },
       {
        "poradi": 3,
-       "tah": "Č-3",
-       "koule": "červená",
-       "z_koliku": 2,
-       "na_kolik": 3,
-       "cas_zvednuti_s": 7.014,
-       "cas_polozeni_s": 8.088,
-       "doba_tahu_s": 1.074,
-       "pauza_pred_tahem_s": 1.012
-      },
-      {
-       "poradi": 4,
-       "tah": "M-3",
+       "tah": "M-2",
        "koule": "modrá",
-       "z_koliku": 2,
-       "na_kolik": 3,
-       "cas_zvednuti_s": 8.488,
-       "cas_polozeni_s": 9.7,
-       "doba_tahu_s": 1.212,
-       "pauza_pred_tahem_s": 0.4
-      },
-      {
-       "poradi": 5,
-       "tah": "Z-3",
-       "koule": "zelená",
-       "z_koliku": 1,
-       "na_kolik": 3,
-       "cas_zvednuti_s": 10.282,
-       "cas_polozeni_s": 11.791,
-       "doba_tahu_s": 1.509,
-       "pauza_pred_tahem_s": 0.583
-      },
-      {
-       "poradi": 6,
-       "tah": "Z-2",
-       "koule": "zelená",
        "z_koliku": 3,
        "na_kolik": 2,
-       "cas_zvednuti_s": 12.237,
-       "cas_polozeni_s": 14.461,
-       "doba_tahu_s": 2.224,
-       "pauza_pred_tahem_s": 0.446
+       "cas_zvednuti_s": 7.658,
+       "cas_polozeni_s": 9.492,
+       "doba_tahu_s": 1.834,
+       "pauza_pred_tahem_s": 1.963
       }
      ],
      "zvednuti_bez_tahu": [],
@@ -1130,101 +1323,193 @@
     },
     {
      "pokus": 2,
-     "cas_planovani_s": 3.466,
-     "cas_provedeni_s": 18.03,
-     "celkovy_cas_s": 21.495,
+     "cas_planovani_s": 4.776,
+     "cas_provedeni_s": 20.678,
+     "celkovy_cas_s": 25.454,
      "pocet_tahu": 7,
-     "postup": "M-1/Č-2/M-2/Z-1/M-3/Z-2/M-1",
+     "postup": "Č-2/Č-3/M-1/Č-2/Z-2/M-3/Z-1",
      "vysledek": "vyřešeno s překročením počtu tahů",
      "uspech": false,
      "tahy": [
       {
        "poradi": 1,
-       "tah": "M-1",
-       "koule": "modrá",
-       "z_koliku": 2,
-       "na_kolik": 1,
-       "cas_zvednuti_s": 3.466,
-       "cas_polozeni_s": 4.819,
-       "doba_tahu_s": 1.353,
-       "pauza_pred_tahem_s": 3.466
-      },
-      {
-       "poradi": 2,
        "tah": "Č-2",
        "koule": "červená",
        "z_koliku": 3,
        "na_kolik": 2,
-       "cas_zvednuti_s": 5.844,
-       "cas_polozeni_s": 7.354,
-       "doba_tahu_s": 1.51,
-       "pauza_pred_tahem_s": 1.025
+       "cas_zvednuti_s": 5.247,
+       "cas_polozeni_s": 7.343,
+       "doba_tahu_s": 2.096,
+       "pauza_pred_tahem_s": 5.247
+      },
+      {
+       "poradi": 2,
+       "tah": "Č-3",
+       "koule": "červená",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 8.092,
+       "cas_polozeni_s": 9.038,
+       "doba_tahu_s": 0.946,
+       "pauza_pred_tahem_s": 0.749
       },
       {
        "poradi": 3,
-       "tah": "M-2",
+       "tah": "M-1",
        "koule": "modrá",
-       "z_koliku": 1,
-       "na_kolik": 2,
-       "cas_zvednuti_s": 7.975,
-       "cas_polozeni_s": 10.163,
-       "doba_tahu_s": 2.189,
-       "pauza_pred_tahem_s": 0.621
+       "z_koliku": 2,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 10.291,
+       "cas_polozeni_s": 11.802,
+       "doba_tahu_s": 1.512,
+       "pauza_pred_tahem_s": 1.253
       },
       {
        "poradi": 4,
-       "tah": "Z-1",
+       "tah": "Č-2",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 13.802,
+       "cas_polozeni_s": 15.583,
+       "doba_tahu_s": 1.781,
+       "pauza_pred_tahem_s": 2.0
+      },
+      {
+       "poradi": 5,
+       "tah": "Z-2",
        "koule": "zelená",
        "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 16.688,
+       "cas_polozeni_s": 18.483,
+       "doba_tahu_s": 1.796,
+       "pauza_pred_tahem_s": 1.105
+      },
+      {
+       "poradi": 6,
+       "tah": "M-3",
+       "koule": "modrá",
+       "z_koliku": 1,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 20.096,
+       "cas_polozeni_s": 22.076,
+       "doba_tahu_s": 1.981,
+       "pauza_pred_tahem_s": 1.613
+      },
+      {
+       "poradi": 7,
+       "tah": "Z-1",
+       "koule": "zelená",
+       "z_koliku": 2,
        "na_kolik": 1,
-       "cas_zvednuti_s": 12.351,
-       "cas_polozeni_s": 14.003,
-       "doba_tahu_s": 1.652,
-       "pauza_pred_tahem_s": 2.188
+       "cas_zvednuti_s": 23.375,
+       "cas_polozeni_s": 25.454,
+       "doba_tahu_s": 2.079,
+       "pauza_pred_tahem_s": 1.299
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": [
+      4.776
+     ]
+    },
+    {
+     "pokus": 3,
+     "cas_planovani_s": 5.692,
+     "cas_provedeni_s": 16.932,
+     "celkovy_cas_s": 22.624,
+     "pocet_tahu": 6,
+     "postup": "M-3/M-1/Č-2/Z-2/M-3/Z-1",
+     "vysledek": "vyřešeno s překročením počtu tahů",
+     "uspech": false,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "M-3",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 5.692,
+       "cas_polozeni_s": 6.988,
+       "doba_tahu_s": 1.296,
+       "pauza_pred_tahem_s": 5.692
+      },
+      {
+       "poradi": 2,
+       "tah": "M-1",
+       "koule": "modrá",
+       "z_koliku": 3,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 7.614,
+       "cas_polozeni_s": 9.161,
+       "doba_tahu_s": 1.547,
+       "pauza_pred_tahem_s": 0.626
+      },
+      {
+       "poradi": 3,
+       "tah": "Č-2",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 12.025,
+       "cas_polozeni_s": 13.596,
+       "doba_tahu_s": 1.571,
+       "pauza_pred_tahem_s": 2.864
+      },
+      {
+       "poradi": 4,
+       "tah": "Z-2",
+       "koule": "zelená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 14.637,
+       "cas_polozeni_s": 16.175,
+       "doba_tahu_s": 1.538,
+       "pauza_pred_tahem_s": 1.041
       },
       {
        "poradi": 5,
        "tah": "M-3",
        "koule": "modrá",
-       "z_koliku": 2,
+       "z_koliku": 1,
        "na_kolik": 3,
-       "cas_zvednuti_s": 15.274,
-       "cas_polozeni_s": 16.395,
-       "doba_tahu_s": 1.12,
-       "pauza_pred_tahem_s": 1.271
+       "cas_zvednuti_s": 18.229,
+       "cas_polozeni_s": 20.329,
+       "doba_tahu_s": 2.1,
+       "pauza_pred_tahem_s": 2.054
       },
       {
        "poradi": 6,
-       "tah": "Z-2",
+       "tah": "Z-1",
        "koule": "zelená",
-       "z_koliku": 1,
-       "na_kolik": 2,
-       "cas_zvednuti_s": 16.979,
-       "cas_polozeni_s": 18.458,
-       "doba_tahu_s": 1.48,
-       "pauza_pred_tahem_s": 0.584
-      },
-      {
-       "poradi": 7,
-       "tah": "M-1",
-       "koule": "modrá",
-       "z_koliku": 3,
+       "z_koliku": 2,
        "na_kolik": 1,
-       "cas_zvednuti_s": 19.335,
-       "cas_polozeni_s": 21.495,
-       "doba_tahu_s": 2.16,
-       "pauza_pred_tahem_s": 0.877
+       "cas_zvednuti_s": 21.16,
+       "cas_polozeni_s": 22.624,
+       "doba_tahu_s": 1.464,
+       "pauza_pred_tahem_s": 0.831
       }
      ],
-     "zvednuti_bez_tahu": [],
-     "doteky_spodni_koule_s": [],
+     "zvednuti_bez_tahu": [
+      {
+       "koule": "modrá",
+       "kolik": 1,
+       "cas_zvednuti_s": 10.218,
+       "cas_vraceni_s": 11.046
+      }
+     ],
+     "doteky_spodni_koule_s": [
+      17.68
+     ],
      "doteky_bez_vysunuti_s": []
     },
     {
-     "pokus": 3,
-     "cas_planovani_s": 2.65,
-     "cas_provedeni_s": 14.952,
-     "celkovy_cas_s": 17.602,
+     "pokus": 4,
+     "cas_planovani_s": 10.486,
+     "cas_provedeni_s": 11.427,
+     "celkovy_cas_s": 21.913,
      "pocet_tahu": 5,
      "postup": "M-1/Č-2/Z-2/M-3/Z-1",
      "vysledek": "vyřešeno",
@@ -1236,10 +1521,10 @@
        "koule": "modrá",
        "z_koliku": 2,
        "na_kolik": 1,
-       "cas_zvednuti_s": 2.65,
-       "cas_polozeni_s": 4.982,
-       "doba_tahu_s": 2.331,
-       "pauza_pred_tahem_s": 2.65
+       "cas_zvednuti_s": 10.486,
+       "cas_polozeni_s": 11.635,
+       "doba_tahu_s": 1.149,
+       "pauza_pred_tahem_s": 10.486
       },
       {
        "poradi": 2,
@@ -1247,10 +1532,10 @@
        "koule": "červená",
        "z_koliku": 3,
        "na_kolik": 2,
-       "cas_zvednuti_s": 6.332,
-       "cas_polozeni_s": 7.538,
-       "doba_tahu_s": 1.205,
-       "pauza_pred_tahem_s": 1.351
+       "cas_zvednuti_s": 13.024,
+       "cas_polozeni_s": 14.937,
+       "doba_tahu_s": 1.913,
+       "pauza_pred_tahem_s": 1.389
       },
       {
        "poradi": 3,
@@ -1258,10 +1543,10 @@
        "koule": "zelená",
        "z_koliku": 3,
        "na_kolik": 2,
-       "cas_zvednuti_s": 8.915,
-       "cas_polozeni_s": 9.953,
-       "doba_tahu_s": 1.038,
-       "pauza_pred_tahem_s": 1.378
+       "cas_zvednuti_s": 15.373,
+       "cas_polozeni_s": 17.167,
+       "doba_tahu_s": 1.793,
+       "pauza_pred_tahem_s": 0.436
       },
       {
        "poradi": 4,
@@ -1269,10 +1554,10 @@
        "koule": "modrá",
        "z_koliku": 1,
        "na_kolik": 3,
-       "cas_zvednuti_s": 11.304,
-       "cas_polozeni_s": 13.674,
-       "doba_tahu_s": 2.37,
-       "pauza_pred_tahem_s": 1.351
+       "cas_zvednuti_s": 18.082,
+       "cas_polozeni_s": 19.118,
+       "doba_tahu_s": 1.036,
+       "pauza_pred_tahem_s": 0.915
       },
       {
        "poradi": 5,
@@ -1280,10 +1565,10 @@
        "koule": "zelená",
        "z_koliku": 2,
        "na_kolik": 1,
-       "cas_zvednuti_s": 15.628,
-       "cas_polozeni_s": 17.602,
-       "doba_tahu_s": 1.975,
-       "pauza_pred_tahem_s": 1.954
+       "cas_zvednuti_s": 20.688,
+       "cas_polozeni_s": 21.913,
+       "doba_tahu_s": 1.226,
+       "pauza_pred_tahem_s": 1.57
       }
      ],
      "zvednuti_bez_tahu": [],
@@ -1293,10 +1578,10 @@
    ]
   }
  ],
- "SH2_hruby_skor": 25,
- "KR_hruby_skor": 32,
- "SH2_vazeny_skor": 8,
- "KR_vazeny_skor": 10,
+ "SH2_hruby_skor": 26,
+ "KR_hruby_skor": 29,
+ "SH2_vazeny_skor": 9,
+ "KR_vazeny_skor": 7,
  "SH2_pasmo": "v pásmu normy (nad −1,5 SD)",
  "KR_pasmo": "v pásmu normy (nad −1,5 SD)",
  "poznamka_k_normam": "Normy: celý soubor n = 298 (Bezdíček, Michalec, Shallice, 2018). Pásma jsou pouze orientační psychometrická vodítka."

@@ -367,7 +367,7 @@ function normalize(raw, file) {
   if (!raw.ulohy && (raw["výsledky"] || raw["jméno_testované_osoby"])) return [fromV1(raw, file)];
   const tasks = [];
   const asTask = v => v && typeof v === "object" && !Array.isArray(v);
-  if (asTask(raw.kontrola_barev)) tasks.push({ ...raw.kontrola_barev, _kind: "color", _label: "Kontrola barev" });
+  if (asTask(raw.kontrola_barev) && raw.kontrola_barev_provedena !== false && (arr(raw.kontrola_barev.pokusy).length || raw.kontrola_barev.uloha)) tasks.push({ ...raw.kontrola_barev, _kind: "color", _label: "Kontrola barev" });
   if (asTask(raw.cvicna_uloha)) tasks.push({ ...raw.cvicna_uloha, _kind: "practice", _label: "Cvičná úloha" });
   arr(raw.ulohy).forEach(t => tasks.push({ ...t, _kind: isTrue(pick(t, "skorovano") ?? true) ? "scored" : "practice" }));
   return [{ raw, file, v1: false, tasks }];
@@ -431,6 +431,8 @@ function sessionStats(s) {
     resets: all.filter(isReset).length,
     lifts: all.reduce((a, p) => a + arr(p.zvednuti_bez_tahu).length, 0),
     touches: all.reduce((a, p) => a + arr(p.doteky_spodni_koule_s).length, 0),
+    taps: all.reduce((a, p) => a + arr(p.doteky_bez_vysunuti_s).length, 0),
+    skipped: scored.filter(t => isTrue(t.preskoceno)).length,
     extraMoves: extra.reduce((a, b) => a + b, 0),
     discontinued: scored.filter(t => isTrue(t.ukonceno_pravidlem)).length,
   };
@@ -556,6 +558,9 @@ function identityPanel(s) {
     el("div", { class: "ident" },
       el("span", { class: "sub", text: "Proband" }),
       el("span", { class: "name", text: fmtVal(pick(r, "id_probanda")) }), status,
+      isTrue(r.ukonceno_predcasne) ? el("span", { class: "badge serious", title: "Administrátor test ukončil před dokončením všech úloh" }, "!! ukončeno předčasně") : null,
+      isTrue(r.testovaci_rezim) ? el("span", { class: "badge warning", title: "Test proběhl v testovacím režimu (lze přeskakovat úlohy) – výsledky nejsou platné pro hodnocení" }, "testovací režim") : null,
+      r.kontrola_barev_provedena === false ? el("span", { class: "badge neutral", title: "Kontrola rozlišování barev (výchozí uspořádání) nebyla provedena" }, "bez kontroly barvocitu") : null,
       s.v1 ? el("span", { class: "badge warning", title: "Soubor ze starší verze aplikace – část údajů chybí" }, "formát verze 1") : null),
     facts);
 }
@@ -661,7 +666,7 @@ function summaryPanel(s, st) {
   return el("section", { class: "panel summary-panel" },
     el("div", { class: "panel-head" }, el("h2", { text: "Souhrn výkonu" }), el("span", { class: "sub", text: `hodnocené úlohy (${st.n}), bez kontroly barev a cvičné úlohy` })),
     el("div", { class: "tiles" },
-      tile("Vyřešeno", `${st.solved} / ${st.n}`, null, st.discontinued ? `(ukončeno pravidlem: ${st.discontinued})` : null),
+      tile("Vyřešeno", `${st.solved} / ${st.n}`, null, [st.discontinued ? `ukončeno pravidlem: ${st.discontinued}` : "", st.skipped ? `přeskočeno: ${st.skipped}` : ""].filter(Boolean).map(x => `(${x})`).join(" ") || null),
       tile("Vyřešeno na 1. pokus", `${st.firstTry} / ${st.n}`, "úlohy vyřešené hned v prvním pokusu"),
       tile("Pokusy celkem", String(st.attempts), "všechny pokusy v hodnocených úlohách", st.resets ? `(restartů: ${st.resets})` : "(bez restartů)"),
       tile("Celkový čas úloh", fmtNum(st.totalTime, 1), "součet časů všech pokusů", "s"),
@@ -669,7 +674,8 @@ function summaryPanel(s, st) {
       tile("Průměrné provedení", fmtNum(st.execMean, 1), "úspěšný pokus: od prvního dotyku po poslední tah", "s"),
       tile("Tahy nad limit", String(st.extraMoves), "součet v úspěšných pokusech"),
       tile("Zvednuto a vráceno", String(st.lifts), "zvednutí bez provedení tahu"),
-      tile("Doteky spodní koule", String(st.touches), "pokusy o pohyb blokovanou koulí")));
+      tile("Doteky bez tahu", String(st.touches + st.taps), "doteky spodní (blokované) koule a ťuknutí na kouli bez vysunutí nad kolík",
+        `(spodní koule: ${st.touches} · bez vysunutí: ${st.taps})`)));
 }
 
 /* ---------- graf časů úloh ---------- */
@@ -684,7 +690,7 @@ function timeChartPanel(s) {
   const tmax = Math.max(1, ...rows.map(r => r.total));
   const step = niceStep(tmax, 8);
   const axisMax = Math.ceil(tmax / step) * step;
-  const W = 1000, L = 92, R = 70, top = 8, rowH = 30, bh = 18;
+  const W = 1000, L = 92, R = 110, top = 8, rowH = 30, bh = 18;
   const H = top + rows.length * rowH + 30;
   const x = v => L + (W - L - R) * v / axisMax;
   const g = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Čas jednotlivých úloh" });
@@ -738,7 +744,8 @@ function tasksPanel(s) {
     const p = attemptsOf(t), solved = taskSolved(t), on = solvedOn(t);
     const sa = solvedAttempt(t), mv = sa ? movesIn(sa) : null, lim = num(t.limit_tahu);
     let res;
-    if (isTrue(t.ukonceno_pravidlem)) res = el("span", { class: "badge serious" }, "!! ukončeno pravidlem");
+    if (isTrue(t.preskoceno)) res = el("span", { class: "badge neutral" }, "» přeskočeno");
+    else if (isTrue(t.ukonceno_pravidlem)) res = el("span", { class: "badge serious" }, "!! ukončeno pravidlem");
     else if (!solved) res = el("span", { class: "badge critical" }, "✕ nevyřešeno");
     else if (on === 1) res = el("span", { class: "badge good" }, "✓ 1. pokus");
     else res = el("span", { class: "badge warning" }, `✓ ${on ?? "?"}. pokus`);
@@ -785,6 +792,7 @@ function attemptLegend() {
     el("span", {}, el("i", { style: "background:var(--ball-green)" }), "tah (barva koule, zvednutí → položení)"),
     el("span", {}, el("i", { style: "border:2px dashed var(--muted)" }), "zvednuto a vráceno"),
     el("span", {}, "▼ dotek spodní koule"),
+    el("span", {}, "○ dotek bez vysunutí"),
     el("span", {}, "osa: sekundy od zobrazení cíle v daném pokusu"));
 }
 function outcomeBadge(p) {
@@ -792,11 +800,12 @@ function outcomeBadge(p) {
   const txt = res !== undefined ? fmtVal(res) : (ok ? "vyřešeno" : "nevyřešeno");
   let cls = ok ? "good" : "critical", ic = ok ? "✓" : "✕";
   if (isReset(p)) { cls = "neutral"; ic = "↺"; }
+  else if (/přeskoč/i.test(txt)) { cls = "neutral"; ic = "»"; }
   else if (/překroč|limit|ukonč/i.test(txt)) { cls = "serious"; ic = "!!"; }
   return el("span", { class: "badge " + cls }, ic + " " + txt);
 }
 function renderAttempt(p, i) {
-  const moves = arr(p.tahy), lifts = arr(p.zvednuti_bez_tahu), touches = arr(p.doteky_spodni_koule_s);
+  const moves = arr(p.tahy), lifts = arr(p.zvednuti_bez_tahu), touches = arr(p.doteky_spodni_koule_s), taps = arr(p.doteky_bez_vysunuti_s);
   const stat = (lbl, val) => el("span", { class: "stat" }, lbl + " ", el("b", {}, val));
   const card = el("div", { class: "attempt" },
     el("div", { class: "head" },
@@ -805,13 +814,15 @@ function renderAttempt(p, i) {
       stat("tahů", fmtVal(movesIn(p))),
       lifts.length ? stat("zvednuto a vráceno", String(lifts.length)) : null,
       touches.length ? stat("doteky spodní koule", String(touches.length)) : null,
+      taps.length ? stat("doteky bez vysunutí", String(taps.length)) : null,
       el("span", { class: "stat" }, "postup ", seqLabel(pick(p, "postup")))));
-  if (moves.length || lifts.length || touches.length || num(p.celkovy_cas_s) !== null) card.append(timeline(p));
+  if (moves.length || lifts.length || touches.length || taps.length || num(p.celkovy_cas_s) !== null) card.append(timeline(p));
 
   const events = [];
   moves.forEach(m => events.push({ t: num(m.cas_zvednuti_s), kind: "tah", m }));
   lifts.forEach(l => events.push({ t: num(l.cas_zvednuti_s), kind: "lift", m: l }));
   touches.forEach(v => events.push({ t: num(v), kind: "touch", m: v }));
+  taps.forEach(v => events.push({ t: num(v), kind: "tap", m: v }));
   events.sort((a, b) => (a.t ?? 1e9) - (b.t ?? 1e9));
   if (events.length) {
     const rows = events.map(e => {
@@ -829,6 +840,8 @@ function renderAttempt(p, i) {
           el("td", { class: "n", text: fmtS(a, 2) }), el("td", { class: "n", text: "vráceno " + fmtS(b, 2) }),
           el("td", { class: "n", text: a !== null && b !== null ? fmtS(b - a, 2) : "–" }), el("td", { class: "n", text: "–" }));
       }
+      if (e.kind === "tap") return el("tr", {}, el("td", {}, el("span", { class: "badge neutral" }, "○ dotek bez vysunutí")), el("td", { text: "–" }),
+        el("td", {}), el("td", { class: "n", text: fmtS(m, 2) }), el("td", {}), el("td", {}), el("td", {}));
       return el("tr", {}, el("td", {}, el("span", { class: "badge neutral" }, "▼ dotek spodní koule")), el("td", { text: "–" }),
         el("td", {}), el("td", { class: "n", text: fmtS(m, 2) }), el("td", {}), el("td", {}), el("td", {}));
     });
@@ -844,9 +857,10 @@ function renderAttempt(p, i) {
 function timeline(p) {
   const moves = arr(p.tahy), lifts = arr(p.zvednuti_bez_tahu);
   const touches = arr(p.doteky_spodni_koule_s).map(num).filter(v => v !== null);
+  const taps = arr(p.doteky_bez_vysunuti_s).map(num).filter(v => v !== null);
   const plan = num(p.cas_planovani_s), total = num(p.celkovy_cas_s);
   const tmax = Math.max(total || 0, plan || 0, ...moves.map(m => num(m.cas_polozeni_s) || 0),
-    ...lifts.map(l => num(l.cas_vraceni_s) || 0), ...touches, 0.5);
+    ...lifts.map(l => num(l.cas_vraceni_s) || 0), ...touches, ...taps, 0.5);
   const step = niceStep(tmax, 12), axisMax = Math.ceil(tmax / step) * step;
   const W = 1000, H = 74, L = 4, R = 14, top = 16, bh = 26;
   const x = t => L + (W - L - R) * Math.max(0, t) / axisMax;
@@ -876,6 +890,10 @@ function timeline(p) {
   touches.forEach(t => {
     const m = svg("path", { d: `M${x(t) - 6},${top - 12} L${x(t) + 6},${top - 12} L${x(t)},${top - 2} Z`, fill: "var(--muted)", class: "mark" });
     tipOn(m, `dotek spodní koule ${fmtS(t, 2)}`); g.append(m);
+  });
+  taps.forEach(t => {
+    const m = svg("circle", { cx: x(t), cy: top - 7, r: 5, fill: "var(--surface)", stroke: "var(--muted)", "stroke-width": 2, class: "mark" });
+    tipOn(m, `dotek koule bez vysunutí ${fmtS(t, 2)}`); g.append(m);
   });
   const ay = top + bh + 8;
   for (let t = 0; t <= axisMax + 1e-9; t += step) {
@@ -908,7 +926,7 @@ function comparePanel() {
 function exportCsv() {
   const head = ["soubor", "id_probanda", "vek", "pohlavi", "test_dokoncen", "uloha", "typ_ulohy", "limit_tahu", "uloha_vyresena",
     "vyreseno_v_pokusu", "ukonceno_pravidlem", "body_SH2", "body_KR", "pokus", "vysledek", "uspech", "pocet_tahu", "postup",
-    "cas_planovani_s", "cas_provedeni_s", "celkovy_cas_s", "zvednuto_a_vraceno", "doteky_spodni_koule"];
+    "cas_planovani_s", "cas_provedeni_s", "celkovy_cas_s", "zvednuto_a_vraceno", "doteky_spodni_koule", "doteky_bez_vysunuti", "uloha_preskocena", "testovaci_rezim"];
   const c = v => {
     if (v === undefined || v === null) return "";
     if (typeof v === "number") return String(v).replace(".", ",");
@@ -924,7 +942,8 @@ function exportCsv() {
       { scored: "hodnocena", practice: "cvicna", color: "kontrola_barev" }[t._kind], t.limit_tahu, taskSolved(t),
       solvedOn(t), t.ukonceno_pravidlem, t.body_SH2, t.body_KR, pick(p, "pokus") ?? j + 1, p.vysledek, p.uspech,
       movesIn(p), p.postup, num(p.cas_planovani_s), num(p.cas_provedeni_s), num(p.celkovy_cas_s),
-      arr(p.zvednuti_bez_tahu).length, arr(p.doteky_spodni_koule_s).length,
+      arr(p.zvednuti_bez_tahu).length, arr(p.doteky_spodni_koule_s).length, arr(p.doteky_bez_vysunuti_s).length,
+      t.preskoceno, r.testovaci_rezim,
     ].map(c))));
   }
   const blob = new Blob(["\uFEFF" + rows.map(r => r.join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" });
@@ -932,6 +951,8 @@ function exportCsv() {
   document.body.append(a); a.click(); a.remove();
 }
 </script>
+
+
 <script>
 /* ukázková data pro web (vizualizace.html?ukazka) */
 async function loadDemo() {
