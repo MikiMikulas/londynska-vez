@@ -1,0 +1,1303 @@
+{
+ "verze_aplikace": "2.1",
+ "id_probanda": "Ukázka",
+ "vek": "45",
+ "pohlavi": "žena",
+ "zahajeno": "2026-12-19 10:02:11",
+ "ukonceno": "2026-12-19 10:14:37",
+ "dokonceno": true,
+ "zarizeni": "ukázková data",
+ "kontrola_barev_provedena": false,
+ "testovaci_rezim": false,
+ "ukonceno_predcasne": false,
+ "kontrola_barev": {
+  "uloha": "",
+  "cislo": 0,
+  "skorovano": false,
+  "limit_tahu": 0,
+  "spravna_odpoved": "",
+  "vyreseno": false,
+  "vyreseno_v_pokusu": 0,
+  "ukonceno_pravidlem": false,
+  "preskoceno": false,
+  "celkovy_cas_ulohy_s": 0.0,
+  "body_SH2": 0,
+  "body_KR": 0,
+  "pokusy": []
+ },
+ "cvicna_uloha": {
+  "uloha": "Cvičná úloha",
+  "cislo": 0,
+  "skorovano": false,
+  "limit_tahu": 3,
+  "spravna_odpoved": "Č-1/Z-2/Č-3",
+  "vyreseno": true,
+  "vyreseno_v_pokusu": 1,
+  "ukonceno_pravidlem": false,
+  "preskoceno": false,
+  "celkovy_cas_ulohy_s": 11.941,
+  "body_SH2": 0,
+  "body_KR": 0,
+  "pokusy": [
+   {
+    "pokus": 1,
+    "cas_planovani_s": 4.197,
+    "cas_provedeni_s": 7.744,
+    "celkovy_cas_s": 11.941,
+    "pocet_tahu": 3,
+    "postup": "Č-1/Z-2/Č-3",
+    "vysledek": "vyřešeno",
+    "uspech": true,
+    "tahy": [
+     {
+      "poradi": 1,
+      "tah": "Č-1",
+      "koule": "červená",
+      "z_koliku": 3,
+      "na_kolik": 1,
+      "cas_zvednuti_s": 4.197,
+      "cas_polozeni_s": 5.711,
+      "doba_tahu_s": 1.513,
+      "pauza_pred_tahem_s": 4.197
+     },
+     {
+      "poradi": 2,
+      "tah": "Z-2",
+      "koule": "zelená",
+      "z_koliku": 3,
+      "na_kolik": 2,
+      "cas_zvednuti_s": 6.411,
+      "cas_polozeni_s": 8.492,
+      "doba_tahu_s": 2.081,
+      "pauza_pred_tahem_s": 0.701
+     },
+     {
+      "poradi": 3,
+      "tah": "Č-3",
+      "koule": "červená",
+      "z_koliku": 1,
+      "na_kolik": 3,
+      "cas_zvednuti_s": 9.851,
+      "cas_polozeni_s": 11.941,
+      "doba_tahu_s": 2.091,
+      "pauza_pred_tahem_s": 1.359
+     }
+    ],
+    "zvednuti_bez_tahu": [],
+    "doteky_spodni_koule_s": [],
+    "doteky_bez_vysunuti_s": []
+   }
+  ]
+ },
+ "ulohy": [
+  {
+   "uloha": "Úloha 1",
+   "cislo": 1,
+   "skorovano": true,
+   "limit_tahu": 2,
+   "spravna_odpoved": "Č-1/Z-2",
+   "vyreseno": true,
+   "vyreseno_v_pokusu": 1,
+   "ukonceno_pravidlem": false,
+   "preskoceno": false,
+   "celkovy_cas_ulohy_s": 11.029,
+   "body_SH2": 3,
+   "body_KR": 3,
+   "pokusy": [
+    {
+     "pokus": 1,
+     "cas_planovani_s": 6.251,
+     "cas_provedeni_s": 4.778,
+     "celkovy_cas_s": 11.029,
+     "pocet_tahu": 2,
+     "postup": "Č-1/Z-2",
+     "vysledek": "vyřešeno",
+     "uspech": true,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "Č-1",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 6.251,
+       "cas_polozeni_s": 7.807,
+       "doba_tahu_s": 1.555,
+       "pauza_pred_tahem_s": 6.251
+      },
+      {
+       "poradi": 2,
+       "tah": "Z-2",
+       "koule": "zelená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 9.964,
+       "cas_polozeni_s": 11.029,
+       "doba_tahu_s": 1.065,
+       "pauza_pred_tahem_s": 2.157
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": []
+    }
+   ]
+  },
+  {
+   "uloha": "Úloha 2",
+   "cislo": 2,
+   "skorovano": true,
+   "limit_tahu": 2,
+   "spravna_odpoved": "M-1/Č-2",
+   "vyreseno": true,
+   "vyreseno_v_pokusu": 1,
+   "ukonceno_pravidlem": false,
+   "preskoceno": false,
+   "celkovy_cas_ulohy_s": 11.31,
+   "body_SH2": 3,
+   "body_KR": 3,
+   "pokusy": [
+    {
+     "pokus": 1,
+     "cas_planovani_s": 8.08,
+     "cas_provedeni_s": 3.23,
+     "celkovy_cas_s": 11.31,
+     "pocet_tahu": 2,
+     "postup": "M-1/Č-2",
+     "vysledek": "vyřešeno",
+     "uspech": true,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "M-1",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 8.08,
+       "cas_polozeni_s": 9.485,
+       "doba_tahu_s": 1.405,
+       "pauza_pred_tahem_s": 8.08
+      },
+      {
+       "poradi": 2,
+       "tah": "Č-2",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 10.145,
+       "cas_polozeni_s": 11.31,
+       "doba_tahu_s": 1.165,
+       "pauza_pred_tahem_s": 0.66
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": []
+    }
+   ]
+  },
+  {
+   "uloha": "Úloha 3",
+   "cislo": 3,
+   "skorovano": true,
+   "limit_tahu": 3,
+   "spravna_odpoved": "(M-1/Č-2/M-3) nebo (Č-1/M-3/Č-2)",
+   "vyreseno": true,
+   "vyreseno_v_pokusu": 1,
+   "ukonceno_pravidlem": false,
+   "preskoceno": false,
+   "celkovy_cas_ulohy_s": 12.259,
+   "body_SH2": 3,
+   "body_KR": 3,
+   "pokusy": [
+    {
+     "pokus": 1,
+     "cas_planovani_s": 4.505,
+     "cas_provedeni_s": 7.754,
+     "celkovy_cas_s": 12.259,
+     "pocet_tahu": 3,
+     "postup": "M-1/Č-2/M-3",
+     "vysledek": "vyřešeno",
+     "uspech": true,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "M-1",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 4.505,
+       "cas_polozeni_s": 6.648,
+       "doba_tahu_s": 2.143,
+       "pauza_pred_tahem_s": 4.505
+      },
+      {
+       "poradi": 2,
+       "tah": "Č-2",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 7.373,
+       "cas_polozeni_s": 9.187,
+       "doba_tahu_s": 1.814,
+       "pauza_pred_tahem_s": 0.725
+      },
+      {
+       "poradi": 3,
+       "tah": "M-3",
+       "koule": "modrá",
+       "z_koliku": 1,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 10.737,
+       "cas_polozeni_s": 12.259,
+       "doba_tahu_s": 1.521,
+       "pauza_pred_tahem_s": 1.55
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": []
+    }
+   ]
+  },
+  {
+   "uloha": "Úloha 4",
+   "cislo": 4,
+   "skorovano": true,
+   "limit_tahu": 3,
+   "spravna_odpoved": "M-1/Č-2/M-2",
+   "vyreseno": true,
+   "vyreseno_v_pokusu": 1,
+   "ukonceno_pravidlem": false,
+   "preskoceno": false,
+   "celkovy_cas_ulohy_s": 12.167,
+   "body_SH2": 3,
+   "body_KR": 3,
+   "pokusy": [
+    {
+     "pokus": 1,
+     "cas_planovani_s": 6.06,
+     "cas_provedeni_s": 6.107,
+     "celkovy_cas_s": 12.167,
+     "pocet_tahu": 3,
+     "postup": "M-1/Č-2/M-2",
+     "vysledek": "vyřešeno",
+     "uspech": true,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "M-1",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 6.06,
+       "cas_polozeni_s": 7.148,
+       "doba_tahu_s": 1.088,
+       "pauza_pred_tahem_s": 6.06
+      },
+      {
+       "poradi": 2,
+       "tah": "Č-2",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 7.656,
+       "cas_polozeni_s": 8.944,
+       "doba_tahu_s": 1.288,
+       "pauza_pred_tahem_s": 0.507
+      },
+      {
+       "poradi": 3,
+       "tah": "M-2",
+       "koule": "modrá",
+       "z_koliku": 1,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 10.569,
+       "cas_polozeni_s": 12.167,
+       "doba_tahu_s": 1.599,
+       "pauza_pred_tahem_s": 1.625
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": []
+    }
+   ]
+  },
+  {
+   "uloha": "Úloha 5",
+   "cislo": 5,
+   "skorovano": true,
+   "limit_tahu": 4,
+   "spravna_odpoved": "(Č-2/Z-1) nebo (Č-1/Z-2)/Č-3/Z-3",
+   "vyreseno": true,
+   "vyreseno_v_pokusu": 1,
+   "ukonceno_pravidlem": false,
+   "preskoceno": false,
+   "celkovy_cas_ulohy_s": 15.449,
+   "body_SH2": 2,
+   "body_KR": 3,
+   "pokusy": [
+    {
+     "pokus": 1,
+     "cas_planovani_s": 4.542,
+     "cas_provedeni_s": 10.907,
+     "celkovy_cas_s": 15.449,
+     "pocet_tahu": 4,
+     "postup": "Č-2/Z-1/Č-3/Z-3",
+     "vysledek": "vyřešeno",
+     "uspech": true,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "Č-2",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 4.542,
+       "cas_polozeni_s": 6.362,
+       "doba_tahu_s": 1.82,
+       "pauza_pred_tahem_s": 4.542
+      },
+      {
+       "poradi": 2,
+       "tah": "Z-1",
+       "koule": "zelená",
+       "z_koliku": 3,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 7.577,
+       "cas_polozeni_s": 8.997,
+       "doba_tahu_s": 1.42,
+       "pauza_pred_tahem_s": 1.216
+      },
+      {
+       "poradi": 3,
+       "tah": "Č-3",
+       "koule": "červená",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 10.827,
+       "cas_polozeni_s": 12.806,
+       "doba_tahu_s": 1.979,
+       "pauza_pred_tahem_s": 1.83
+      },
+      {
+       "poradi": 4,
+       "tah": "Z-3",
+       "koule": "zelená",
+       "z_koliku": 1,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 13.645,
+       "cas_polozeni_s": 15.449,
+       "doba_tahu_s": 1.804,
+       "pauza_pred_tahem_s": 0.839
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": []
+    }
+   ]
+  },
+  {
+   "uloha": "Úloha 6",
+   "cislo": 6,
+   "skorovano": true,
+   "limit_tahu": 4,
+   "spravna_odpoved": "M-1/Č-2/Z-2/M-3",
+   "vyreseno": true,
+   "vyreseno_v_pokusu": 1,
+   "ukonceno_pravidlem": false,
+   "preskoceno": false,
+   "celkovy_cas_ulohy_s": 17.797,
+   "body_SH2": 2,
+   "body_KR": 3,
+   "pokusy": [
+    {
+     "pokus": 1,
+     "cas_planovani_s": 5.914,
+     "cas_provedeni_s": 11.884,
+     "celkovy_cas_s": 17.797,
+     "pocet_tahu": 4,
+     "postup": "M-1/Č-2/Z-2/M-3",
+     "vysledek": "vyřešeno",
+     "uspech": true,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "M-1",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 5.914,
+       "cas_polozeni_s": 8.139,
+       "doba_tahu_s": 2.225,
+       "pauza_pred_tahem_s": 5.914
+      },
+      {
+       "poradi": 2,
+       "tah": "Č-2",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 9.852,
+       "cas_polozeni_s": 11.255,
+       "doba_tahu_s": 1.403,
+       "pauza_pred_tahem_s": 1.713
+      },
+      {
+       "poradi": 3,
+       "tah": "Z-2",
+       "koule": "zelená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 13.419,
+       "cas_polozeni_s": 14.585,
+       "doba_tahu_s": 1.165,
+       "pauza_pred_tahem_s": 2.164
+      },
+      {
+       "poradi": 4,
+       "tah": "M-3",
+       "koule": "modrá",
+       "z_koliku": 1,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 15.737,
+       "cas_polozeni_s": 17.797,
+       "doba_tahu_s": 2.06,
+       "pauza_pred_tahem_s": 1.153
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": []
+    }
+   ]
+  },
+  {
+   "uloha": "Úloha 7",
+   "cislo": 7,
+   "skorovano": true,
+   "limit_tahu": 4,
+   "spravna_odpoved": "Č-2/Z-1/Č-3/M-3",
+   "vyreseno": true,
+   "vyreseno_v_pokusu": 2,
+   "ukonceno_pravidlem": false,
+   "preskoceno": false,
+   "celkovy_cas_ulohy_s": 37.29,
+   "body_SH2": 1,
+   "body_KR": 2,
+   "pokusy": [
+    {
+     "pokus": 1,
+     "cas_planovani_s": 3.488,
+     "cas_provedeni_s": 14.568,
+     "celkovy_cas_s": 18.056,
+     "pocet_tahu": 5,
+     "postup": "M-3/M-2/Č-1/Z-2/Č-3",
+     "vysledek": "vyřešeno s překročením počtu tahů",
+     "uspech": false,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "M-3",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 3.488,
+       "cas_polozeni_s": 5.172,
+       "doba_tahu_s": 1.685,
+       "pauza_pred_tahem_s": 3.488
+      },
+      {
+       "poradi": 2,
+       "tah": "M-2",
+       "koule": "modrá",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 5.643,
+       "cas_polozeni_s": 7.579,
+       "doba_tahu_s": 1.936,
+       "pauza_pred_tahem_s": 0.471
+      },
+      {
+       "poradi": 3,
+       "tah": "Č-1",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 9.355,
+       "cas_polozeni_s": 11.157,
+       "doba_tahu_s": 1.802,
+       "pauza_pred_tahem_s": 1.776
+      },
+      {
+       "poradi": 4,
+       "tah": "Z-2",
+       "koule": "zelená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 13.133,
+       "cas_polozeni_s": 14.572,
+       "doba_tahu_s": 1.439,
+       "pauza_pred_tahem_s": 1.976
+      },
+      {
+       "poradi": 5,
+       "tah": "Č-3",
+       "koule": "červená",
+       "z_koliku": 1,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 16.224,
+       "cas_polozeni_s": 18.056,
+       "doba_tahu_s": 1.832,
+       "pauza_pred_tahem_s": 1.652
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": []
+    },
+    {
+     "pokus": 2,
+     "cas_planovani_s": 5.465,
+     "cas_provedeni_s": 12.189,
+     "celkovy_cas_s": 17.655,
+     "pocet_tahu": 4,
+     "postup": "Č-2/Z-1/Č-3/M-3",
+     "vysledek": "vyřešeno",
+     "uspech": true,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "Č-2",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 5.465,
+       "cas_polozeni_s": 7.641,
+       "doba_tahu_s": 2.176,
+       "pauza_pred_tahem_s": 5.465
+      },
+      {
+       "poradi": 2,
+       "tah": "Z-1",
+       "koule": "zelená",
+       "z_koliku": 3,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 9.742,
+       "cas_polozeni_s": 11.405,
+       "doba_tahu_s": 1.664,
+       "pauza_pred_tahem_s": 2.1
+      },
+      {
+       "poradi": 3,
+       "tah": "Č-3",
+       "koule": "červená",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 13.001,
+       "cas_polozeni_s": 14.086,
+       "doba_tahu_s": 1.085,
+       "pauza_pred_tahem_s": 1.595
+      },
+      {
+       "poradi": 4,
+       "tah": "M-3",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 15.749,
+       "cas_polozeni_s": 17.655,
+       "doba_tahu_s": 1.906,
+       "pauza_pred_tahem_s": 1.663
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": []
+    }
+   ]
+  },
+  {
+   "uloha": "Úloha 8",
+   "cislo": 8,
+   "skorovano": true,
+   "limit_tahu": 4,
+   "spravna_odpoved": "M-1/Č-2/M-2/Z-1",
+   "vyreseno": true,
+   "vyreseno_v_pokusu": 1,
+   "ukonceno_pravidlem": false,
+   "preskoceno": false,
+   "celkovy_cas_ulohy_s": 18.66,
+   "body_SH2": 2,
+   "body_KR": 3,
+   "pokusy": [
+    {
+     "pokus": 1,
+     "cas_planovani_s": 8.955,
+     "cas_provedeni_s": 9.705,
+     "celkovy_cas_s": 18.66,
+     "pocet_tahu": 4,
+     "postup": "M-1/Č-2/M-2/Z-1",
+     "vysledek": "vyřešeno",
+     "uspech": true,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "M-1",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 8.955,
+       "cas_polozeni_s": 11.106,
+       "doba_tahu_s": 2.151,
+       "pauza_pred_tahem_s": 8.955
+      },
+      {
+       "poradi": 2,
+       "tah": "Č-2",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 12.018,
+       "cas_polozeni_s": 13.558,
+       "doba_tahu_s": 1.54,
+       "pauza_pred_tahem_s": 0.912
+      },
+      {
+       "poradi": 3,
+       "tah": "M-2",
+       "koule": "modrá",
+       "z_koliku": 1,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 15.162,
+       "cas_polozeni_s": 16.193,
+       "doba_tahu_s": 1.032,
+       "pauza_pred_tahem_s": 1.604
+      },
+      {
+       "poradi": 4,
+       "tah": "Z-1",
+       "koule": "zelená",
+       "z_koliku": 3,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 17.424,
+       "cas_polozeni_s": 18.66,
+       "doba_tahu_s": 1.235,
+       "pauza_pred_tahem_s": 1.231
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": []
+    }
+   ]
+  },
+  {
+   "uloha": "Úloha 9",
+   "cislo": 9,
+   "skorovano": true,
+   "limit_tahu": 5,
+   "spravna_odpoved": "(Č-1/Z-2) nebo (Č-2/Z-1)/Č-3/Z-3/M-3",
+   "vyreseno": true,
+   "vyreseno_v_pokusu": 1,
+   "ukonceno_pravidlem": false,
+   "preskoceno": false,
+   "celkovy_cas_ulohy_s": 15.76,
+   "body_SH2": 2,
+   "body_KR": 3,
+   "pokusy": [
+    {
+     "pokus": 1,
+     "cas_planovani_s": 3.261,
+     "cas_provedeni_s": 12.499,
+     "celkovy_cas_s": 15.76,
+     "pocet_tahu": 5,
+     "postup": "Č-1/Z-2/Č-3/Z-3/M-3",
+     "vysledek": "vyřešeno",
+     "uspech": true,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "Č-1",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 3.261,
+       "cas_polozeni_s": 4.344,
+       "doba_tahu_s": 1.083,
+       "pauza_pred_tahem_s": 3.261
+      },
+      {
+       "poradi": 2,
+       "tah": "Z-2",
+       "koule": "zelená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 6.126,
+       "cas_polozeni_s": 7.308,
+       "doba_tahu_s": 1.181,
+       "pauza_pred_tahem_s": 1.783
+      },
+      {
+       "poradi": 3,
+       "tah": "Č-3",
+       "koule": "červená",
+       "z_koliku": 1,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 8.153,
+       "cas_polozeni_s": 9.701,
+       "doba_tahu_s": 1.547,
+       "pauza_pred_tahem_s": 0.846
+      },
+      {
+       "poradi": 4,
+       "tah": "Z-3",
+       "koule": "zelená",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 11.669,
+       "cas_polozeni_s": 12.782,
+       "doba_tahu_s": 1.113,
+       "pauza_pred_tahem_s": 1.969
+      },
+      {
+       "poradi": 5,
+       "tah": "M-3",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 13.991,
+       "cas_polozeni_s": 15.76,
+       "doba_tahu_s": 1.769,
+       "pauza_pred_tahem_s": 1.209
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": []
+    }
+   ]
+  },
+  {
+   "uloha": "Úloha 10",
+   "cislo": 10,
+   "skorovano": true,
+   "limit_tahu": 5,
+   "spravna_odpoved": "Č-2/Z-1/Č-3/M-3/Z-3",
+   "vyreseno": true,
+   "vyreseno_v_pokusu": 2,
+   "ukonceno_pravidlem": false,
+   "preskoceno": false,
+   "celkovy_cas_ulohy_s": 46.087,
+   "body_SH2": 1,
+   "body_KR": 2,
+   "pokusy": [
+    {
+     "pokus": 1,
+     "cas_planovani_s": 8.242,
+     "cas_provedeni_s": 16.537,
+     "celkovy_cas_s": 24.779,
+     "pocet_tahu": 6,
+     "postup": "Č-2/Z-1/Č-3/Z-2/Č-1/Z-3",
+     "vysledek": "vyřešeno s překročením počtu tahů",
+     "uspech": false,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "Č-2",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 8.242,
+       "cas_polozeni_s": 10.389,
+       "doba_tahu_s": 2.147,
+       "pauza_pred_tahem_s": 8.242
+      },
+      {
+       "poradi": 2,
+       "tah": "Z-1",
+       "koule": "zelená",
+       "z_koliku": 3,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 12.344,
+       "cas_polozeni_s": 13.734,
+       "doba_tahu_s": 1.39,
+       "pauza_pred_tahem_s": 1.955
+      },
+      {
+       "poradi": 3,
+       "tah": "Č-3",
+       "koule": "červená",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 14.881,
+       "cas_polozeni_s": 16.384,
+       "doba_tahu_s": 1.502,
+       "pauza_pred_tahem_s": 1.148
+      },
+      {
+       "poradi": 4,
+       "tah": "Z-2",
+       "koule": "zelená",
+       "z_koliku": 1,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 18.375,
+       "cas_polozeni_s": 20.716,
+       "doba_tahu_s": 2.341,
+       "pauza_pred_tahem_s": 1.992
+      },
+      {
+       "poradi": 5,
+       "tah": "Č-1",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 21.388,
+       "cas_polozeni_s": 22.634,
+       "doba_tahu_s": 1.247,
+       "pauza_pred_tahem_s": 0.672
+      },
+      {
+       "poradi": 6,
+       "tah": "Z-3",
+       "koule": "zelená",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 23.452,
+       "cas_polozeni_s": 24.779,
+       "doba_tahu_s": 1.327,
+       "pauza_pred_tahem_s": 0.818
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": []
+    },
+    {
+     "pokus": 2,
+     "cas_planovani_s": 6.329,
+     "cas_provedeni_s": 13.494,
+     "celkovy_cas_s": 19.823,
+     "pocet_tahu": 5,
+     "postup": "Č-2/Z-1/Č-3/M-3/Z-3",
+     "vysledek": "vyřešeno",
+     "uspech": true,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "Č-2",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 6.329,
+       "cas_polozeni_s": 7.697,
+       "doba_tahu_s": 1.368,
+       "pauza_pred_tahem_s": 6.329
+      },
+      {
+       "poradi": 2,
+       "tah": "Z-1",
+       "koule": "zelená",
+       "z_koliku": 3,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 8.105,
+       "cas_polozeni_s": 9.691,
+       "doba_tahu_s": 1.587,
+       "pauza_pred_tahem_s": 0.407
+      },
+      {
+       "poradi": 3,
+       "tah": "Č-3",
+       "koule": "červená",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 10.756,
+       "cas_polozeni_s": 12.549,
+       "doba_tahu_s": 1.793,
+       "pauza_pred_tahem_s": 1.065
+      },
+      {
+       "poradi": 4,
+       "tah": "M-3",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 14.664,
+       "cas_polozeni_s": 16.631,
+       "doba_tahu_s": 1.967,
+       "pauza_pred_tahem_s": 2.116
+      },
+      {
+       "poradi": 5,
+       "tah": "Z-3",
+       "koule": "zelená",
+       "z_koliku": 1,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 17.959,
+       "cas_polozeni_s": 19.823,
+       "doba_tahu_s": 1.865,
+       "pauza_pred_tahem_s": 1.328
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": []
+    }
+   ]
+  },
+  {
+   "uloha": "Úloha 11",
+   "cislo": 11,
+   "skorovano": true,
+   "limit_tahu": 5,
+   "spravna_odpoved": "M-1/Č-2/Z-2/M-3/Z-3",
+   "vyreseno": true,
+   "vyreseno_v_pokusu": 1,
+   "ukonceno_pravidlem": false,
+   "preskoceno": false,
+   "celkovy_cas_ulohy_s": 21.312,
+   "body_SH2": 2,
+   "body_KR": 3,
+   "pokusy": [
+    {
+     "pokus": 1,
+     "cas_planovani_s": 6.895,
+     "cas_provedeni_s": 14.417,
+     "celkovy_cas_s": 21.312,
+     "pocet_tahu": 5,
+     "postup": "M-1/Č-2/Z-2/M-3/Z-3",
+     "vysledek": "vyřešeno",
+     "uspech": true,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "M-1",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 6.895,
+       "cas_polozeni_s": 7.971,
+       "doba_tahu_s": 1.076,
+       "pauza_pred_tahem_s": 6.895
+      },
+      {
+       "poradi": 2,
+       "tah": "Č-2",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 9.99,
+       "cas_polozeni_s": 12.082,
+       "doba_tahu_s": 2.092,
+       "pauza_pred_tahem_s": 2.019
+      },
+      {
+       "poradi": 3,
+       "tah": "Z-2",
+       "koule": "zelená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 14.056,
+       "cas_polozeni_s": 16.173,
+       "doba_tahu_s": 2.117,
+       "pauza_pred_tahem_s": 1.974
+      },
+      {
+       "poradi": 4,
+       "tah": "M-3",
+       "koule": "modrá",
+       "z_koliku": 1,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 17.279,
+       "cas_polozeni_s": 18.838,
+       "doba_tahu_s": 1.559,
+       "pauza_pred_tahem_s": 1.106
+      },
+      {
+       "poradi": 5,
+       "tah": "Z-3",
+       "koule": "zelená",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 19.424,
+       "cas_polozeni_s": 21.312,
+       "doba_tahu_s": 1.888,
+       "pauza_pred_tahem_s": 0.586
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": []
+    }
+   ]
+  },
+  {
+   "uloha": "Úloha 12",
+   "cislo": 12,
+   "skorovano": true,
+   "limit_tahu": 5,
+   "spravna_odpoved": "M-1/Č-2/(Z-2/M-3/Z-1) nebo (M-2/Z-1/M-3)",
+   "vyreseno": true,
+   "vyreseno_v_pokusu": 3,
+   "ukonceno_pravidlem": false,
+   "preskoceno": false,
+   "celkovy_cas_ulohy_s": 56.334,
+   "body_SH2": 1,
+   "body_KR": 1,
+   "pokusy": [
+    {
+     "pokus": 1,
+     "cas_planovani_s": 2.905,
+     "cas_provedeni_s": 11.557,
+     "celkovy_cas_s": 14.461,
+     "pocet_tahu": 6,
+     "postup": "Č-2/Z-1/Č-3/M-3/Z-3/Z-2",
+     "vysledek": "vyřešeno s překročením počtu tahů",
+     "uspech": false,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "Č-2",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 2.905,
+       "cas_polozeni_s": 3.999,
+       "doba_tahu_s": 1.094,
+       "pauza_pred_tahem_s": 2.905
+      },
+      {
+       "poradi": 2,
+       "tah": "Z-1",
+       "koule": "zelená",
+       "z_koliku": 3,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 4.775,
+       "cas_polozeni_s": 6.002,
+       "doba_tahu_s": 1.227,
+       "pauza_pred_tahem_s": 0.776
+      },
+      {
+       "poradi": 3,
+       "tah": "Č-3",
+       "koule": "červená",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 7.014,
+       "cas_polozeni_s": 8.088,
+       "doba_tahu_s": 1.074,
+       "pauza_pred_tahem_s": 1.012
+      },
+      {
+       "poradi": 4,
+       "tah": "M-3",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 8.488,
+       "cas_polozeni_s": 9.7,
+       "doba_tahu_s": 1.212,
+       "pauza_pred_tahem_s": 0.4
+      },
+      {
+       "poradi": 5,
+       "tah": "Z-3",
+       "koule": "zelená",
+       "z_koliku": 1,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 10.282,
+       "cas_polozeni_s": 11.791,
+       "doba_tahu_s": 1.509,
+       "pauza_pred_tahem_s": 0.583
+      },
+      {
+       "poradi": 6,
+       "tah": "Z-2",
+       "koule": "zelená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 12.237,
+       "cas_polozeni_s": 14.461,
+       "doba_tahu_s": 2.224,
+       "pauza_pred_tahem_s": 0.446
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": []
+    },
+    {
+     "pokus": 2,
+     "cas_planovani_s": 3.466,
+     "cas_provedeni_s": 18.03,
+     "celkovy_cas_s": 21.495,
+     "pocet_tahu": 7,
+     "postup": "M-1/Č-2/M-2/Z-1/M-3/Z-2/M-1",
+     "vysledek": "vyřešeno s překročením počtu tahů",
+     "uspech": false,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "M-1",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 3.466,
+       "cas_polozeni_s": 4.819,
+       "doba_tahu_s": 1.353,
+       "pauza_pred_tahem_s": 3.466
+      },
+      {
+       "poradi": 2,
+       "tah": "Č-2",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 5.844,
+       "cas_polozeni_s": 7.354,
+       "doba_tahu_s": 1.51,
+       "pauza_pred_tahem_s": 1.025
+      },
+      {
+       "poradi": 3,
+       "tah": "M-2",
+       "koule": "modrá",
+       "z_koliku": 1,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 7.975,
+       "cas_polozeni_s": 10.163,
+       "doba_tahu_s": 2.189,
+       "pauza_pred_tahem_s": 0.621
+      },
+      {
+       "poradi": 4,
+       "tah": "Z-1",
+       "koule": "zelená",
+       "z_koliku": 3,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 12.351,
+       "cas_polozeni_s": 14.003,
+       "doba_tahu_s": 1.652,
+       "pauza_pred_tahem_s": 2.188
+      },
+      {
+       "poradi": 5,
+       "tah": "M-3",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 15.274,
+       "cas_polozeni_s": 16.395,
+       "doba_tahu_s": 1.12,
+       "pauza_pred_tahem_s": 1.271
+      },
+      {
+       "poradi": 6,
+       "tah": "Z-2",
+       "koule": "zelená",
+       "z_koliku": 1,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 16.979,
+       "cas_polozeni_s": 18.458,
+       "doba_tahu_s": 1.48,
+       "pauza_pred_tahem_s": 0.584
+      },
+      {
+       "poradi": 7,
+       "tah": "M-1",
+       "koule": "modrá",
+       "z_koliku": 3,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 19.335,
+       "cas_polozeni_s": 21.495,
+       "doba_tahu_s": 2.16,
+       "pauza_pred_tahem_s": 0.877
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": []
+    },
+    {
+     "pokus": 3,
+     "cas_planovani_s": 2.65,
+     "cas_provedeni_s": 14.952,
+     "celkovy_cas_s": 17.602,
+     "pocet_tahu": 5,
+     "postup": "M-1/Č-2/Z-2/M-3/Z-1",
+     "vysledek": "vyřešeno",
+     "uspech": true,
+     "tahy": [
+      {
+       "poradi": 1,
+       "tah": "M-1",
+       "koule": "modrá",
+       "z_koliku": 2,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 2.65,
+       "cas_polozeni_s": 4.982,
+       "doba_tahu_s": 2.331,
+       "pauza_pred_tahem_s": 2.65
+      },
+      {
+       "poradi": 2,
+       "tah": "Č-2",
+       "koule": "červená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 6.332,
+       "cas_polozeni_s": 7.538,
+       "doba_tahu_s": 1.205,
+       "pauza_pred_tahem_s": 1.351
+      },
+      {
+       "poradi": 3,
+       "tah": "Z-2",
+       "koule": "zelená",
+       "z_koliku": 3,
+       "na_kolik": 2,
+       "cas_zvednuti_s": 8.915,
+       "cas_polozeni_s": 9.953,
+       "doba_tahu_s": 1.038,
+       "pauza_pred_tahem_s": 1.378
+      },
+      {
+       "poradi": 4,
+       "tah": "M-3",
+       "koule": "modrá",
+       "z_koliku": 1,
+       "na_kolik": 3,
+       "cas_zvednuti_s": 11.304,
+       "cas_polozeni_s": 13.674,
+       "doba_tahu_s": 2.37,
+       "pauza_pred_tahem_s": 1.351
+      },
+      {
+       "poradi": 5,
+       "tah": "Z-1",
+       "koule": "zelená",
+       "z_koliku": 2,
+       "na_kolik": 1,
+       "cas_zvednuti_s": 15.628,
+       "cas_polozeni_s": 17.602,
+       "doba_tahu_s": 1.975,
+       "pauza_pred_tahem_s": 1.954
+      }
+     ],
+     "zvednuti_bez_tahu": [],
+     "doteky_spodni_koule_s": [],
+     "doteky_bez_vysunuti_s": []
+    }
+   ]
+  }
+ ],
+ "SH2_hruby_skor": 25,
+ "KR_hruby_skor": 32,
+ "SH2_vazeny_skor": 8,
+ "KR_vazeny_skor": 10,
+ "SH2_pasmo": "v pásmu normy (nad −1,5 SD)",
+ "KR_pasmo": "v pásmu normy (nad −1,5 SD)",
+ "poznamka_k_normam": "Normy: celý soubor n = 298 (Bezdíček, Michalec, Shallice, 2018). Pásma jsou pouze orientační psychometrická vodítka."
+}

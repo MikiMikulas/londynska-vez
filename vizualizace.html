@@ -1,0 +1,948 @@
+<!DOCTYPE html><html lang="cs"><head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Londýnská věž – prohlížeč výsledků</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f3f5f7; --surface: #ffffff; --surface-2: #f8f9fb; --line: #e1e5ea; --line-strong: #c9d0d8;
+    --ink: #191f26; --muted: #5f6b77; --faint: #8a95a1; --accent: #2370cd; --accent-soft: #e6f0fb;
+    --series-1: #257de0; --series-2: #f47230;
+    --good: #0aac23; --good-ink: #006c10; --good-soft: #e5f5e8;
+    --warning: #fbb315; --warning-ink: #8a5a00; --warning-soft: #fff4d9;
+    --serious: #f18a59; --serious-ink: #a4441a; --serious-soft: #fdebe2;
+    --critical: #dc3c3d; --critical-ink: #b3261e; --critical-soft: #fbe4e4;
+    --ball-red: #C62828; --ball-green: #2E7D32; --ball-blue: #1565C0;
+    --plan: #dfe6ee;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .05);
+  }
+  /* tmavý režim: podle systému, pokud uživatel nezvolil jinak */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #121417; --surface: #1b1e22; --surface-2: #22262b; --line: #2e3339; --line-strong: #444b53;
+      --ink: #eceff2; --muted: #a3adb8; --faint: #7d8794; --accent: #519ced; --accent-soft: #1d2b3c;
+      --series-1: #338ced; --series-2: #e76624;
+      --good-ink: #5fd170; --good-soft: #17301c; --warning-ink: #f6c453; --warning-soft: #352a10;
+      --serious-ink: #f3a27c; --serious-soft: #3a2218; --critical-ink: #f08080; --critical-soft: #3b1c1c;
+      --ball-red: #ef5350; --ball-green: #4caf50; --ball-blue: #42a5f5; --plan: #2c333b;
+      --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #121417; --surface: #1b1e22; --surface-2: #22262b; --line: #2e3339; --line-strong: #444b53;
+      --ink: #eceff2; --muted: #a3adb8; --faint: #7d8794; --accent: #519ced; --accent-soft: #1d2b3c;
+      --series-1: #338ced; --series-2: #e76624;
+      --good-ink: #5fd170; --good-soft: #17301c; --warning-ink: #f6c453; --warning-soft: #352a10;
+      --serious-ink: #f3a27c; --serious-soft: #3a2218; --critical-ink: #f08080; --critical-soft: #3b1c1c;
+      --ball-red: #ef5350; --ball-green: #4caf50; --ball-blue: #42a5f5; --plan: #2c333b;
+      --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  .detail-legend { display: none; }
+  body { margin: 0; font: 14.5px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  .page { max-width: 1180px; margin: 0 auto; padding: 24px 24px 60px; }
+  h1 { margin: 0; font-size: 21px; letter-spacing: -.01em; }
+  h2 { font-size: 16px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* hlavička a načítání */
+  .top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 16px; }
+  .drop { display: block; border: 2px dashed var(--line-strong); border-radius: 12px; background: var(--surface);
+          padding: 34px 20px; text-align: center; cursor: pointer; transition: .15s; }
+  .drop.compact { padding: 8px 14px; border-width: 1px; border-style: solid; display: inline-block; border-radius: 8px; color: var(--accent); font-weight: 600; }
+  .drop.over { border-color: var(--accent); background: var(--accent-soft); }
+  .drop .big { font-size: 16px; font-weight: 600; color: var(--accent); }
+  #fileInput { display: none; }
+  .errors div { margin: 8px 0; padding: 8px 12px; background: var(--critical-soft); color: var(--critical-ink); border-radius: 8px; }
+
+  .files { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 20px; }
+  .chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 4px 4px 12px;
+          display: inline-flex; gap: 4px; align-items: center; cursor: pointer; font-size: 13.5px; color: var(--ink); }
+  .chip:hover { border-color: var(--line-strong); }
+  .chip.active { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  .chip .x { border: 0; background: none; color: var(--faint); cursor: pointer; font-size: 16px; line-height: 1; padding: 2px 7px; border-radius: 50%; }
+  .chip .x:hover { background: var(--line); color: var(--ink); }
+  .spacer { flex: 1; }
+  .top-actions { display: flex; gap: 8px; align-items: center; }
+  .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: var(--surface); color: var(--muted); padding: 6px 10px; cursor: pointer; font-size: 13px; }
+  .seg button + button { border-left: 1px solid var(--line-strong); }
+  .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .btn { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 13.5px; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* sekce */
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .panel-head { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+
+  .ident { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .ident .name { font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 20px; margin-top: 10px; }
+  .facts div { font-size: 13.5px; }
+  .facts .k { color: var(--muted); font-size: 12px; display: block; }
+
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+  .badge.good { background: var(--good-soft); color: var(--good-ink); }
+  .badge.warning { background: var(--warning-soft); color: var(--warning-ink); }
+  .badge.serious { background: var(--serious-soft); color: var(--serious-ink); }
+  .badge.critical { background: var(--critical-soft); color: var(--critical-ink); }
+  .badge.neutral { background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+
+  /* souhrnné ukazatele – kompaktní řádky ve třech sloupcích */
+  /* 3 řádky: pokusy, časy, tahy */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px; }
+  @media screen and (max-width: 760px) { .tiles { grid-template-columns: 1fr; } }
+  .tile { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .tile .lbl { color: var(--muted); font-size: 13.5px; }
+  .tile .lbl[title] { cursor: help; text-decoration: underline dotted var(--faint); text-underline-offset: 3px; }
+  .tile .val { font-size: 17px; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tile .val small { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+
+  /* tabulky */
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  td.n, th.n { text-align: right; }
+  td.c, th.c { text-align: center; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .tablebox { overflow-x: auto; }
+  .over { color: var(--serious-ink); font-weight: 600; }
+
+  /* hierarchie tabulky úloh: skupina úloh > úloha > pokus */
+  .group-row td { font-size: 12.5px; font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: .04em;
+    background: none; padding: 16px 8px 4px; border-bottom: 2px solid var(--ink); }
+  tr.task { cursor: pointer; }
+  tr.task td:first-child { white-space: nowrap; }
+  tr.task .caret { display: inline-block; width: 14px; color: var(--faint); transition: transform .15s; }
+  tr.task.open .caret { transform: rotate(90deg); }
+  tr.task.minor td { color: var(--muted); }
+  @media screen { tr.task:hover td { background: var(--surface-2); } }
+  @media screen { tr.task.open td { font-weight: 600; color: var(--ink); background: var(--surface-2); border-top: 1.5px solid var(--line-strong); } }
+  tr.detail > td { background: none; padding: 4px 8px 12px; }
+
+  /* normy */
+  .norm-row { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: center; margin: 4px 0 12px; }
+  .norm-row .lab b { display: block; font-size: 15px; }
+  .norm-row .lab span { font-size: 12px; color: var(--muted); }
+  .norm svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
+  .footnote { font-size: 12px; color: var(--faint); margin-top: 8px; }
+
+  /* grafy */
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart .mark { cursor: default; }
+  .chart .mark:hover, .chart .mark.hl { filter: brightness(1.08) saturate(1.1); }
+  #tip { position: fixed; pointer-events: none; z-index: 10; background: var(--ink); color: var(--surface); padding: 7px 10px; border-radius: 8px;
+         font-size: 12.5px; line-height: 1.4; max-width: 300px; opacity: 0; transition: opacity .08s; white-space: pre-line; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+
+  /* pokusy – odsazené pod úlohou, se svislou čarou */
+  .attempt { border-left: 2px solid var(--line-strong); padding: 2px 0 2px 12px; margin: 6px 0 12px 10px; }
+  .attempt .head { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
+  .attempt .head h3 { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .attempt .stat { font-size: 12.5px; color: var(--muted); }
+  .attempt .stat b { color: var(--ink); font-weight: 600; }
+  .attempt svg { width: 100%; height: auto; display: block; margin-top: 6px; }
+  .attempt details { margin-top: 4px; }
+  .attempt summary { cursor: pointer; color: var(--accent); font-size: 12.5px; }
+  .attempt table { font-size: 12.5px; margin-top: 4px; }
+  .attempt th, .attempt td { padding: 4px 8px; }
+  .ball { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: 0; margin-right: 5px; }
+  .seq { white-space: nowrap; }
+  .seq b { font-weight: 700; }
+
+  pre.raw { background: #191f26; color: #e6edf3; padding: 12px; border-radius: 8px; overflow: auto; max-height: 420px; font-size: 12px; }
+  details.rawbox summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+
+  /* ---------- jen pro tisk: skrytí ovládání, zalomení stran, menší písmo ---------- */
+  @page { margin: 12mm 12mm 14mm; }
+  @media print {
+    body { background: #fff; }
+    .noprint, .files, .top .drop, #tip { display: none !important; }
+    .page { padding: 0; max-width: none; }
+    .top { margin-bottom: 8px; }
+    h1 { font-size: 18px; }
+    .panel { break-inside: avoid; box-shadow: none; padding: 12px 16px; margin-bottom: 10px; border-radius: 8px; }
+    .panel-head { margin-bottom: 8px; }
+    .tiles { gap: 0 18px; }
+    .tile { padding: 4px 0; }
+    .tile .lbl, .tile .lbl[title] { text-decoration: none; }
+    .tile .val { font-size: 14px; }
+    .tablebox { overflow: visible; }
+    table { font-size: 11.5px; }
+    th, td { padding: 3px 6px; }
+    th { white-space: normal; }
+    .badge { font-size: 10.5px; padding: 0 6px; }
+    .group-row td { padding: 10px 4px 3px; }
+    .group-row { break-after: avoid; }
+    tr.task .caret { display: none; }
+    tr.detail { display: none !important; }
+    /* 1. strana = proband, normy, souhrn; 2. strana = graf a tabulka */
+    .panel.chart-panel { break-before: page; }
+    .chart svg { max-height: 250px; width: auto; max-width: 100%; margin: 0 auto; }
+    .footnote { margin-top: 6px; }
+
+    /* tisk s detaily: všechny úlohy rozbalené */
+    body.print-details tr.detail { display: table-row !important; }
+    body.print-details .panel.tasks-panel { break-inside: auto; }
+    body.print-details tr.task { break-after: avoid; }
+    body.print-details tr.task td { font-size: 12.5px; font-weight: 600; color: var(--ink); background: var(--surface-2);
+      border-top: 1.5px solid var(--line-strong); padding: 6px; }
+    body.print-details tr.detail > td { padding: 4px 4px 10px; }
+    body.print-details .attempt { break-inside: avoid; margin: 4px 0 8px 10px; padding: 2px 0 2px 10px; }
+    body.print-details .attempt .head h3 { font-size: 12px; }
+    body.print-details .attempt .stat { font-size: 11px; }
+    body.print-details .attempt summary { display: none; }
+    body.print-details .legend { break-inside: avoid; }
+    body.print-details tr.detail .attempt-legend { display: none; }
+    body.print-details .detail-legend { display: block; margin-top: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <div>
+      <h1>Londýnská věž – prohlížeč výsledků</h1>
+    </div>
+    <div class="top-actions noprint">
+      <div class="seg" id="themeSwitch" role="group" aria-label="Barevný režim">
+        <button data-v="auto" title="Podle nastavení systému">Auto</button><button data-v="light">Světlý</button><button data-v="dark">Tmavý</button>
+      </div>
+      <label class="drop compact" id="dropSmall" for="fileInput" hidden="">+ Přidat soubory</label>
+    </div>
+  </div>
+  <label class="drop" id="drop" for="fileInput">
+    <div class="big">Vyberte JSON soubory</div>
+    <div class="sub">nebo je přetáhněte kamkoli na stránku · lze načíst více souborů najednou</div>
+  </label>
+  <p class="sub noprint" id="demoLink" style="margin:8px 0 0">Nemáte po ruce soubor? <a href="#" onclick="loadDemo();return false">Zobrazit ukázková data</a></p>
+  <input type="file" id="fileInput" accept=".json,application/json" multiple=""/>
+  <div class="errors" id="errors"></div>
+  <div class="files noprint" id="files"></div>
+  <div id="view"></div>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+"use strict";
+/* ================= nastavení norem =================
+   Aplikace ukládá vážený skór a slovní pásmo. Graf a odvozené z-skóry / percentily
+   předpokládají vážené skóry se středem 10 a SD 3 (Wechslerova škála).
+   Pokud norma v práci uvádí jinak, upravte tyto hodnoty. */
+const NORM = { mean: 10, sd: 3, min: 1, max: 19 };
+const BANDS = [ // hranice v SD pod průměrem (podle textů pásem v aplikaci)
+  { to: -3,   key: "critical", label: "těžká porucha plánování", rule: "≤ −3 SD" },
+  { to: -2,   key: "serious",  label: "porucha plánování",       rule: "≤ −2 SD" },
+  { to: -1.5, key: "warning",  label: "možný deficit plánování", rule: "pod −1,5 SD" },
+  { to: Infinity, key: "good", label: "v pásmu normy",           rule: "nad −1,5 SD" },
+];
+
+/* ================= pomocné funkce ================= */
+const $ = s => document.querySelector(s);
+const SVGNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  setAttrs(e, attrs); append(e, kids); return e;
+}
+function svg(tag, attrs, ...kids) {
+  const e = document.createElementNS(SVGNS, tag);
+  setAttrs(e, attrs); append(e, kids); return e;
+}
+function setAttrs(e, attrs) {
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k === "class") e.setAttribute("class", v);
+    else if (k === "text") e.textContent = v;
+    else if (k === "tip") tipOn(e, v);
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+}
+function append(e, kids) {
+  for (const k of kids.flat(Infinity)) {
+    if (k === null || k === undefined || k === false) continue;
+    e.appendChild(k instanceof Node ? k : document.createTextNode(String(k)));
+  }
+}
+const arr = v => Array.isArray(v) ? v : [];
+function pick(o, ...keys) {
+  if (!o || typeof o !== "object") return undefined;
+  for (const k of keys) if (o[k] !== undefined && o[k] !== null && o[k] !== "") return o[k];
+  return undefined;
+}
+function num(v) {
+  if (typeof v === "string") v = parseFloat(v.replace(",", "."));
+  return (typeof v === "number" && Number.isFinite(v)) ? v : null;
+}
+const cz = (n, d) => n.toFixed(d).replace(".", ",").replace("-", "−");
+function fmtNum(v, d = 1) { const n = num(v); return n === null ? "–" : cz(n, d); }
+function fmtS(v, d = 1) { const n = num(v); return n === null ? "–" : cz(n, d) + " s"; }
+function fmtVal(v) {
+  if (v === undefined || v === null || v === "") return "–";
+  if (typeof v === "boolean") return v ? "ano" : "ne";
+  if (Array.isArray(v)) return v.length ? v.map(fmtVal).join(", ") : "–";
+  if (typeof v === "object") return JSON.stringify(v);
+  return String(v);
+}
+const isTrue = v => v === true || v === 1 || v === "true" || v === "ano";
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+function plural(n, one, few, many) { return n === 1 ? one : (n >= 2 && n <= 4 ? few : many); }
+
+/* tooltip */
+const tip = $("#tip");
+function tipOn(node, text) {
+  node.addEventListener("mouseenter", () => { tip.textContent = typeof text === "function" ? text() : text; tip.style.opacity = 1; });
+  node.addEventListener("mousemove", e => {
+    const r = tip.getBoundingClientRect();
+    let x = e.clientX + 14, y = e.clientY + 14;
+    if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14;
+    if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  });
+  node.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
+}
+
+/* normální rozdělení – percentil */
+function normCdf(z) {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const d = 0.3989423 * Math.exp(-z * z / 2);
+  const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+  return z > 0 ? 1 - p : p;
+}
+function bandOfZ(z) { return BANDS.find(b => z <= b.to) || BANDS[BANDS.length - 1]; }
+function bandFromText(t) {
+  if (!t) return null;
+  const s = String(t).toLowerCase();
+  if (s.includes("těžk")) return BANDS[0];
+  if (s.includes("porucha")) return BANDS[1];
+  if (s.includes("deficit")) return BANDS[2];
+  if (s.includes("norm")) return BANDS[3];
+  return null;
+}
+
+/* ================= koule ================= */
+const BALLS = {
+  C: { letter: "Č", name: "červená", css: "var(--ball-red)" },
+  Z: { letter: "Z", name: "zelená",  css: "var(--ball-green)" },
+  M: { letter: "M", name: "modrá",   css: "var(--ball-blue)" },
+};
+function ball(v) {
+  if (v === null || v === undefined) return null;
+  if (typeof v === "number") return [BALLS.C, BALLS.Z, BALLS.M][v] || null;
+  const s = String(v).trim().toUpperCase();
+  if (s.startsWith("Č") || s.startsWith("C") || s.startsWith("R")) return BALLS.C;
+  if (s.startsWith("Z") || s.startsWith("G")) return BALLS.Z;
+  if (s.startsWith("M") || s.startsWith("B")) return BALLS.M;
+  return null;
+}
+function ballLabel(v) {
+  const b = ball(v);
+  if (!b) return document.createTextNode(fmtVal(v));
+  return el("span", { title: b.name }, el("span", { class: "ball", style: "background:" + b.css }), b.name);
+}
+function seqLabel(text) {
+  if (text === undefined || text === null || text === "") return document.createTextNode("–");
+  const s = String(text), out = el("span", { class: "seq" });
+  const re = /([ČZM])(?=-\d)/g;
+  let last = 0, m;
+  while ((m = re.exec(s))) {
+    out.append(s.slice(last, m.index), el("b", { style: "color:" + ball(m[1]).css, text: m[1] }));
+    last = m.index + 1;
+  }
+  out.append(s.slice(last));
+  return out;
+}
+
+/* ================= data ================= */
+const state = { sessions: [], current: -1 };
+
+function normalize(raw, file) {
+  if (Array.isArray(raw)) return raw.flatMap(r => normalize(r, file));
+  if (!raw || typeof raw !== "object") throw new Error("soubor neobsahuje objekt JSON");
+  if (!raw.ulohy && (raw["výsledky"] || raw["jméno_testované_osoby"])) return [fromV1(raw, file)];
+  const tasks = [];
+  const asTask = v => v && typeof v === "object" && !Array.isArray(v);
+  if (asTask(raw.kontrola_barev)) tasks.push({ ...raw.kontrola_barev, _kind: "color", _label: "Kontrola barev" });
+  if (asTask(raw.cvicna_uloha)) tasks.push({ ...raw.cvicna_uloha, _kind: "practice", _label: "Cvičná úloha" });
+  arr(raw.ulohy).forEach(t => tasks.push({ ...t, _kind: isTrue(pick(t, "skorovano") ?? true) ? "scored" : "practice" }));
+  return [{ raw, file, v1: false, tasks }];
+}
+function fromV1(r, file) {
+  const tasks = arr(r["výsledky"]).map(u => {
+    const pokusy = arr(u.detaily_pokusu).map(p => ({
+      pokus: p.cislo_pokusu, celkovy_cas_s: p.cas_sekund, postup: p.pohyb_micku,
+      uspech: p.uspesny, vysledek: p.uspesny ? "vyřešeno" : "nevyřešeno" }));
+    return { uloha: u["úloha"], _kind: /cvi[cč]/i.test(String(u["úloha"] || "")) ? "practice" : "scored",
+      vyreseno: u.vyreseno, pokusy, celkovy_cas_ulohy_s: pokusy.reduce((a, p) => a + (num(p.celkovy_cas_s) || 0), 0) };
+  });
+  return { raw: { ...r, id_probanda: r["jméno_testované_osoby"] }, file, v1: true, tasks };
+}
+
+function taskName(t, i) {
+  if (t._label) return t._label;
+  const c = pick(t, "cislo");
+  if (num(c) !== null && num(c) > 0) return "Úloha " + c;
+  const u = pick(t, "uloha", "úloha");
+  return u !== undefined ? String(u) : "Úloha " + (i + 1);
+}
+const attemptsOf = t => arr(t.pokusy);
+function taskTime(t) {
+  const n = num(pick(t, "celkovy_cas_ulohy_s"));
+  if (n !== null) return n;
+  const p = attemptsOf(t);
+  return p.length ? p.reduce((a, x) => a + (num(x.celkovy_cas_s) || 0), 0) : null;
+}
+function taskSolved(t) {
+  const v = pick(t, "vyreseno");
+  return v !== undefined ? isTrue(v) : attemptsOf(t).some(p => isTrue(p.uspech));
+}
+function solvedAttempt(t) { return attemptsOf(t).find(p => isTrue(p.uspech)) || null; }
+function solvedOn(t) {
+  const n = num(pick(t, "vyreseno_v_pokusu"));
+  if (n !== null && n > 0) return n;
+  const p = attemptsOf(t), i = p.findIndex(x => isTrue(x.uspech));
+  return i >= 0 ? (num(p[i].pokus) || i + 1) : null;
+}
+const movesIn = p => num(pick(p, "pocet_tahu")) ?? (arr(p.tahy).length || null);
+const isReset = p => /restart/i.test(String(pick(p, "vysledek") || ""));
+
+function sessionStats(s) {
+  const scored = s.tasks.filter(t => t._kind === "scored");
+  const firsts = scored.map(t => attemptsOf(t)[0]).filter(Boolean);
+  const solvedAtt = scored.map(solvedAttempt).filter(Boolean);
+  const all = scored.flatMap(attemptsOf);
+  const extra = scored.map(t => {
+    const p = solvedAttempt(t), lim = num(t.limit_tahu);
+    return p && lim ? Math.max(0, (movesIn(p) || 0) - lim) : 0;
+  });
+  return {
+    scored, n: scored.length,
+    solved: scored.filter(taskSolved).length,
+    firstTry: scored.filter(t => solvedOn(t) === 1).length,
+    totalTime: scored.reduce((a, t) => a + (taskTime(t) || 0), 0),
+    planMean: mean(firsts.map(p => num(p.cas_planovani_s)).filter(x => x !== null)),
+    execMean: mean(solvedAtt.map(p => num(p.cas_provedeni_s)).filter(x => x !== null)),
+    attempts: all.length,
+    resets: all.filter(isReset).length,
+    lifts: all.reduce((a, p) => a + arr(p.zvednuti_bez_tahu).length, 0),
+    touches: all.reduce((a, p) => a + arr(p.doteky_spodni_koule_s).length, 0),
+    extraMoves: extra.reduce((a, b) => a + b, 0),
+    discontinued: scored.filter(t => isTrue(t.ukonceno_pravidlem)).length,
+  };
+}
+
+/* ================= barevný režim ================= */
+function applyTheme(v) {
+  if (v === "light" || v === "dark") document.documentElement.dataset.theme = v;
+  else delete document.documentElement.dataset.theme;
+  document.querySelectorAll("#themeSwitch button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === (v || "auto"))));
+}
+let theme = "auto";
+try { theme = localStorage.getItem("tol-theme") || "auto"; } catch (e) {}
+applyTheme(theme);
+document.querySelectorAll("#themeSwitch button").forEach(b => b.addEventListener("click", () => {
+  theme = b.dataset.v; applyTheme(theme);
+  try { localStorage.setItem("tol-theme", theme); } catch (e) {}
+}));
+// tisk vždy ve světlém režimu
+addEventListener("beforeprint", () => {
+  document.documentElement.dataset.theme = "light";
+  // zápatí každé strany: datum tisku a číslo strany
+  const now = new Date(), pad = n => String(n).padStart(2, "0");
+  const stamp = `${now.getDate()}. ${now.getMonth() + 1}. ${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  const s = state.sessions[state.current];
+  const who = s ? "proband " + fmtVal(pick(s.raw, "id_probanda")).replace(/["\\]/g, "") + " · " : "";
+  let st = document.getElementById("printFooter");
+  if (!st) { st = document.createElement("style"); st.id = "printFooter"; document.head.append(st); }
+  st.textContent = `@page { @bottom-left { content: "Londýnská věž – ${who}vytištěno ${stamp}"; font: 9px system-ui, sans-serif; color: #8a95a1; }
+    @bottom-right { content: "strana " counter(page) " / " counter(pages); font: 9px system-ui, sans-serif; color: #8a95a1; } }`;
+});
+addEventListener("afterprint", () => applyTheme(theme));
+
+/* tisk s rozbalenými detaily všech úloh */
+let restoreAfterPrint = null;
+function printDetailed() {
+  const rows = [...document.querySelectorAll("tr.detail")];
+  rows.forEach(d => d._build && d._build());
+  const allDets = [...document.querySelectorAll(".attempt details")];
+  const prevHidden = rows.map(d => d.hidden), prevOpen = allDets.map(d => d.open);
+  rows.forEach(d => { d.hidden = false; });
+  allDets.forEach(d => { d.open = true; });
+  document.body.classList.add("print-details");
+  restoreAfterPrint = () => {
+    rows.forEach((d, i) => { d.hidden = prevHidden[i]; });
+    allDets.forEach((d, i) => { d.open = prevOpen[i]; });
+    document.body.classList.remove("print-details");
+    restoreAfterPrint = null;
+  };
+  window.print();
+}
+addEventListener("afterprint", () => { if (restoreAfterPrint) restoreAfterPrint(); });
+
+/* ================= načítání ================= */
+async function loadFiles(files) {
+  $("#errors").replaceChildren();
+  for (const f of files) {
+    try {
+      const data = JSON.parse((await f.text()).replace(/^\uFEFF/, ""));
+      for (const s of normalize(data, f.name)) {
+        const dup = state.sessions.findIndex(x => x.file === s.file && JSON.stringify(x.raw) === JSON.stringify(s.raw));
+        if (dup >= 0) { state.current = dup; continue; }
+        state.sessions.push(s); state.current = state.sessions.length - 1;
+      }
+    } catch (e) {
+      $("#errors").append(el("div", { text: `${f.name}: nepodařilo se načíst (${e.message})` }));
+    }
+  }
+  render();
+}
+$("#fileInput").addEventListener("change", e => { loadFiles([...e.target.files]); e.target.value = ""; });
+let dragDepth = 0;
+document.addEventListener("dragenter", e => { e.preventDefault(); dragDepth++; $("#drop").classList.add("over"); });
+document.addEventListener("dragover", e => e.preventDefault());
+document.addEventListener("dragleave", () => { if (--dragDepth <= 0) { dragDepth = 0; $("#drop").classList.remove("over"); } });
+document.addEventListener("drop", e => {
+  e.preventDefault(); dragDepth = 0; $("#drop").classList.remove("over");
+  if (e.dataTransfer && e.dataTransfer.files.length) loadFiles([...e.dataTransfer.files]);
+});
+
+/* ================= vykreslení ================= */
+function render() {
+  const has = state.sessions.length > 0;
+  $("#drop").hidden = has;
+  $("#dropSmall").hidden = !has;
+  const files = $("#files"); files.replaceChildren();
+  const view = $("#view"); view.replaceChildren();
+  if (!has) return;
+
+  state.sessions.forEach((s, i) => files.append(
+    el("span", { class: "chip" + (i === state.current ? " active" : ""), title: s.file, onclick: () => { state.current = i; render(); } },
+      fmtVal(pick(s.raw, "id_probanda")),
+      el("span", { class: "sub", text: " · " + (pick(s.raw, "zahajeno") || s.file) }),
+      el("button", { class: "x", title: "Odebrat", "aria-label": "Odebrat soubor", onclick: e => {
+        e.stopPropagation(); state.sessions.splice(i, 1);
+        state.current = Math.min(state.current, state.sessions.length - 1); render(); } }, "×"))));
+  files.append(el("span", { class: "spacer" }),
+    el("button", { class: "btn", onclick: exportCsv, title: "Jeden řádek = jeden pokus, ze všech načtených souborů" }, "Export pokusů (CSV)"),
+    el("button", { class: "btn", onclick: () => window.print(), title: "Přehled na 2 strany" }, "Tisk"),
+    el("button", { class: "btn", onclick: printDetailed, title: "Včetně všech pokusů, časových os a jednotlivých tahů" }, "Tisk s detaily"));
+
+  const s = state.sessions[state.current];
+  const st = sessionStats(s);
+  view.append(identityPanel(s), normsPanel(s), summaryPanel(s, st), timeChartPanel(s), tasksPanel(s));
+  if (state.sessions.length > 1) view.append(comparePanel());
+  view.append(el("details", { class: "rawbox noprint" }, el("summary", { text: "Původní JSON" }),
+    el("pre", { class: "raw", text: JSON.stringify(s.raw, null, 2) })));
+}
+
+function identityPanel(s) {
+  const r = s.raw, done = pick(r, "dokonceno");
+  const status = done === undefined ? null : isTrue(done)
+    ? el("span", { class: "badge good" }, "✓ test dokončen")
+    : el("span", { class: "badge critical" }, "! test nedokončen");
+  const facts = el("div", { class: "facts" });
+  const fact = (k, f) => { if (r[f] !== undefined) facts.append(el("div", {}, el("span", { class: "k", text: k }), fmtVal(r[f]))); };
+  fact("Věk", "vek"); fact("Pohlaví", "pohlavi"); fact("Zahájeno", "zahajeno"); fact("Ukončeno", "ukonceno");
+  const dur = testDuration(r.zahajeno, r.ukonceno);
+  if (dur) facts.append(el("div", {}, el("span", { class: "k", text: "Délka testu" }), dur));
+  fact("Verze aplikace", "verze_aplikace"); fact("Zařízení", "zarizeni");
+  facts.append(el("div", {}, el("span", { class: "k", text: "Soubor" }), el("span", { style: "word-break:break-all", text: s.file })));
+  return el("section", { class: "panel" },
+    el("div", { class: "ident" },
+      el("span", { class: "sub", text: "Proband" }),
+      el("span", { class: "name", text: fmtVal(pick(r, "id_probanda")) }), status,
+      s.v1 ? el("span", { class: "badge warning", title: "Soubor ze starší verze aplikace – část údajů chybí" }, "formát verze 1") : null),
+    facts);
+}
+function testDuration(a, b) {
+  const p = x => x ? new Date(String(x).replace(" ", "T")) : null;
+  const A = p(a), B = p(b);
+  if (!A || !B || isNaN(A) || isNaN(B) || B < A) return null;
+  const sec = Math.round((B - A) / 1000), h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+  return (h ? h + " h " : "") + (h || m ? m + " min " : "") + s + " s";
+}
+
+/* ---------- normy ---------- */
+function normsPanel(s) {
+  const r = s.raw;
+  const idx = [
+    { key: "SH2", name: "SH2", desc: "rychlost" },
+    { key: "KR", name: "KR", desc: "přesnost" },
+  ].map(d => {
+    const rawScore = num(pick(r, d.key + "_hruby_skor"));
+    const w = num(pick(r, d.key + "_vazeny_skor"));
+    const z = w === null ? null : (w - NORM.mean) / NORM.sd;
+    const appBand = pick(r, d.key + "_pasmo");
+    const band = bandFromText(appBand) || (z === null ? null : bandOfZ(z));
+    return { ...d, rawScore, w, z, pct: z === null ? null : normCdf(z) * 100, appBand, band };
+  });
+
+  const tbody = el("tbody", {}, idx.map(d => el("tr", {},
+    el("td", {}, el("b", { text: d.name }), el("span", { class: "sub", text: " – " + d.desc })),
+    el("td", { class: "n" }, d.rawScore === null ? "–" : `${d.rawScore} / 36`),
+    el("td", { class: "n", text: d.w === null ? "–" : fmtNum(d.w, Number.isInteger(d.w) ? 0 : 1) }),
+    el("td", { class: "n", text: d.z === null ? "–" : fmtNum(d.z, 2) }),
+    el("td", { class: "n", text: d.pct === null ? "–" : "≈ " + Math.round(d.pct) }),
+    el("td", {}, d.band ? el("span", { class: "badge " + d.band.key }, bandIcon(d.band.key), " ", d.appBand ? String(d.appBand) : d.band.label) : "–"))));
+  const table = el("div", { class: "tablebox" }, el("table", {},
+    el("thead", {}, el("tr", {}, el("th", { text: "Index" }), el("th", { class: "n", text: "Hrubý skór" }), el("th", { class: "n", text: "Vážený skór" }),
+      el("th", { class: "n", text: "z-skór", title: `Odvozeno z váženého skóru (průměr ${NORM.mean}, SD ${NORM.sd})` }),
+      el("th", { class: "n", text: "Percentil", title: "Odvozeno z z-skóru za předpokladu normálního rozdělení" }), el("th", { text: "Pásmo (z aplikace)" }))),
+    tbody));
+
+  const charts = el("div", { class: "norm" }, idx.map(d => el("div", { class: "norm-row" },
+    el("div", { class: "lab" }, el("b", { text: d.name }), el("span", { text: d.desc })), normChart(d))));
+
+  const legend = el("div", { class: "legend" }, [...BANDS].reverse().map(b =>
+    el("span", {}, el("i", { style: `background:var(--${b.key}); opacity:.55` }), `${b.label} (${b.rule})`)),
+    el("span", {}, el("i", { style: "background:var(--ink); border-radius:50%" }), "proband"));
+
+  return el("section", { class: "panel" },
+    el("div", { class: "panel-head" }, el("h2", { text: "Srovnání s normou" }),
+      el("span", { class: "sub", text: "SH2 = body za rychlost řešení, KR = body za přesnost (Krikorian); maximum 36 bodů" })),
+    table, el("div", { style: "height:18px" }), charts, legend,
+    el("div", { class: "footnote" },
+      r.poznamka_k_normam ? el("div", { text: firstSentence(r.poznamka_k_normam) }) : null,
+      el("div", { text: `z-skór a percentil jsou dopočteny: vážené skóry jsou předpokládány s průměrem ${NORM.mean} a SD ${NORM.sd}, ` +
+        "percentil je určen za předpokladu normálního rozložení vážených skórů." })));
+}
+function firstSentence(t) {
+  const s = String(t).trim(), m = s.match(/^.*?\.(?=\s|$)/);
+  return m ? m[0] : s;
+}
+function bandIcon(k) { return { good: "✓", warning: "!", serious: "!!", critical: "✕" }[k] || ""; }
+
+function normChart(d) {
+  const W = 900, H = 74, L = 6, R = 6, y0 = 20, bh = 18;
+  const { min, max, mean: M, sd } = NORM;
+  const x = v => L + (W - L - R) * (Math.min(max, Math.max(min, v)) - min) / (max - min);
+  const g = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${d.name}: vážený skór ${d.w ?? "neuveden"}` });
+  // pásma
+  let lo = min;
+  for (const b of BANDS) {
+    const hi = Math.min(max, M + b.to * sd);
+    if (hi > lo) {
+      g.append(svg("rect", { x: x(lo), y: y0, width: Math.max(0, x(hi) - x(lo) - 2), height: bh, rx: 4, fill: `var(--${b.key})`, opacity: .35 },
+        svg("title", {}, `${b.label}: vážený skór ${fmtNum(lo, 1)}–${fmtNum(hi, 1)}`)));
+    }
+    lo = Math.max(lo, hi);
+  }
+  // SD značky
+  for (let k = -3; k <= 3; k++) {
+    const v = M + k * sd; if (v < min || v > max) continue;
+    g.append(svg("line", { x1: x(v), x2: x(v), y1: y0 + bh, y2: y0 + bh + 5, stroke: "var(--faint)" }));
+    g.append(svg("text", { x: x(v), y: y0 + bh + 18, "font-size": 12, "text-anchor": "middle", fill: "var(--muted)" },
+      `${fmtNum(v, 0)}`));
+    g.append(svg("text", { x: x(v), y: y0 + bh + 32, "font-size": 11, "text-anchor": "middle", fill: "var(--faint)" },
+      k === 0 ? "průměr" : (k > 0 ? "+" : "−") + Math.abs(k) + " SD"));
+  }
+  g.append(svg("line", { x1: x(M), x2: x(M), y1: y0 - 3, y2: y0 + bh + 3, stroke: "var(--muted)", "stroke-dasharray": "3 3" }));
+  if (d.w !== null) {
+    const cx = x(d.w);
+    const mk = svg("g", { class: "mark" },
+      svg("circle", { cx, cy: y0 + bh / 2, r: 9, fill: "var(--ink)", stroke: "var(--surface)", "stroke-width": 2.5 }),
+      svg("text", { x: cx, y: y0 - 6, "font-size": 13, "font-weight": 700, "text-anchor": "middle", fill: "var(--ink)" }, fmtNum(d.w, Number.isInteger(d.w) ? 0 : 1)));
+    tipOn(mk, `${d.name} (${d.desc})\nhrubý skór ${d.rawScore ?? "–"} / 36\nvážený skór ${fmtNum(d.w, 1)}\nz ≈ ${fmtNum(d.z, 2)}, percentil ≈ ${Math.round(d.pct)}`);
+    g.append(mk);
+  }
+  return g;
+}
+
+/* ---------- souhrnné ukazatele ---------- */
+function summaryPanel(s, st) {
+  const tile = (lbl, val, hint, unit) => el("div", { class: "tile" },
+    el("div", { class: "lbl", text: lbl, title: hint || null }),
+    el("div", { class: "val" }, val, unit ? el("small", { text: " " + unit }) : null));
+  return el("section", { class: "panel summary-panel" },
+    el("div", { class: "panel-head" }, el("h2", { text: "Souhrn výkonu" }), el("span", { class: "sub", text: `hodnocené úlohy (${st.n}), bez kontroly barev a cvičné úlohy` })),
+    el("div", { class: "tiles" },
+      tile("Vyřešeno", `${st.solved} / ${st.n}`, null, st.discontinued ? `(ukončeno pravidlem: ${st.discontinued})` : null),
+      tile("Vyřešeno na 1. pokus", `${st.firstTry} / ${st.n}`, "úlohy vyřešené hned v prvním pokusu"),
+      tile("Pokusy celkem", String(st.attempts), "všechny pokusy v hodnocených úlohách", st.resets ? `(restartů: ${st.resets})` : "(bez restartů)"),
+      tile("Celkový čas úloh", fmtNum(st.totalTime, 1), "součet časů všech pokusů", "s"),
+      tile("Průměrné plánování", fmtNum(st.planMean, 1), "1. pokus: od zobrazení cíle po první dotyk", "s"),
+      tile("Průměrné provedení", fmtNum(st.execMean, 1), "úspěšný pokus: od prvního dotyku po poslední tah", "s"),
+      tile("Tahy nad limit", String(st.extraMoves), "součet v úspěšných pokusech"),
+      tile("Zvednuto a vráceno", String(st.lifts), "zvednutí bez provedení tahu"),
+      tile("Doteky spodní koule", String(st.touches), "pokusy o pohyb blokovanou koulí")));
+}
+
+/* ---------- graf časů úloh ---------- */
+function timeChartPanel(s) {
+  const tasks = s.tasks.filter(t => t._kind === "scored");
+  const rows = tasks.map((t, i) => {
+    const first = attemptsOf(t)[0];
+    const total = taskTime(t) || 0;
+    const plan = Math.min(total, num(first && first.cas_planovani_s) || 0);
+    return { t, name: taskName(t, s.tasks.indexOf(t)), plan, rest: Math.max(0, total - plan), total, attempts: attemptsOf(t).length, solved: taskSolved(t) };
+  });
+  const tmax = Math.max(1, ...rows.map(r => r.total));
+  const step = niceStep(tmax, 8);
+  const axisMax = Math.ceil(tmax / step) * step;
+  const W = 1000, L = 92, R = 70, top = 8, rowH = 30, bh = 18;
+  const H = top + rows.length * rowH + 30;
+  const x = v => L + (W - L - R) * v / axisMax;
+  const g = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Čas jednotlivých úloh" });
+  for (let v = 0; v <= axisMax + 1e-9; v += step) {
+    g.append(svg("line", { x1: x(v), x2: x(v), y1: top - 2, y2: H - 24, stroke: "var(--line)", "stroke-width": 1 }));
+    g.append(svg("text", { x: x(v), y: H - 8, "font-size": 12, fill: "var(--muted)", "text-anchor": "middle" }, fmtNum(v, step < 1 ? 1 : 0) + " s"));
+  }
+  rows.forEach((r, i) => {
+    const y = top + i * rowH + (rowH - bh) / 2;
+    g.append(svg("text", { x: L - 10, y: y + bh / 2 + 4, "font-size": 13, fill: "var(--ink)", "text-anchor": "end" }, r.name));
+    const tipText = `${r.name}\nplánování 1. pokusu: ${fmtS(r.plan)}\nzbytek času úlohy: ${fmtS(r.rest)}\ncelkem: ${fmtS(r.total)}\n` +
+      `pokusů: ${r.attempts} · ${r.solved ? "vyřešeno" + (solvedOn(r.t) ? " v " + solvedOn(r.t) + ". pokusu" : "") : "nevyřešeno"}`;
+    const grp = svg("g", { class: "mark" });
+    const pw = x(r.plan) - x(0), rw = x(r.plan + r.rest) - x(r.plan);
+    if (pw > 0) grp.append(barSeg(x(0), y, Math.max(0, pw - (rw > 0 ? 2 : 0)), bh, "var(--series-1)", rw > 0 ? "left" : "both"));
+    if (rw > 0) grp.append(barSeg(x(r.plan), y, rw, bh, "var(--series-2)", pw > 0 ? "right" : "both"));
+    grp.append(svg("rect", { x: L, y: top + i * rowH, width: W - L - R, height: rowH, fill: "transparent" }));
+    tipOn(grp, tipText);
+    g.append(grp);
+    const lbl = fmtS(r.total) + (r.attempts > 1 ? ` · ${r.attempts} pok.` : "") + (r.solved ? "" : " · ✕");
+    g.append(svg("text", { x: x(r.total) + 6, y: y + bh / 2 + 4, "font-size": 12, fill: "var(--muted)" }, lbl));
+  });
+  return el("section", { class: "panel chart-panel" },
+    el("div", { class: "panel-head" }, el("h2", { text: "Čas řešení jednotlivých úloh" }),
+      el("div", { class: "legend" },
+        el("span", {}, el("i", { style: "background:var(--series-1)" }), "plánování 1. pokusu"),
+        el("span", {}, el("i", { style: "background:var(--series-2)" }), "provedení a další pokusy"))),
+    el("div", { class: "chart" }, g),
+    el("div", { class: "footnote" }, "Délka pruhu = celkový čas úlohy.",
+      el("span", { class: "noprint", text: " Najetím myší zobrazíte podrobnosti; podrobný rozpis pokusů je v tabulce níže." })));
+}
+function barSeg(x, y, w, h, fill, round) {
+  // zaoblení 4 px jen na vnějších koncích
+  const r = Math.min(4, w / 2, h / 2);
+  const rl = round === "left" || round === "both" ? r : 0, rr = round === "right" || round === "both" ? r : 0;
+  const d = `M${x + rl},${y} H${x + w - rr} ${rr ? `Q${x + w},${y} ${x + w},${y + rr}` : ""} V${y + h - rr} ${rr ? `Q${x + w},${y + h} ${x + w - rr},${y + h}` : ""} H${x + rl} ${rl ? `Q${x},${y + h} ${x},${y + h - rl}` : ""} V${y + rl} ${rl ? `Q${x},${y} ${x + rl},${y}` : ""} Z`;
+  return svg("path", { d, fill });
+}
+function niceStep(max, ticks) {
+  return [0.5, 1, 2, 5, 10, 15, 20, 30, 60, 120, 300].find(s => max / s <= ticks) || 600;
+}
+
+/* ---------- tabulka úloh ---------- */
+function tasksPanel(s) {
+  const head = ["Úloha", "Limit", "Správné řešení", "Výsledek", "Pokusů", "Tahů", "Plánování 1. p.", "Čas úlohy", "SH2", "KR"];
+  const tbody = el("tbody");
+  let lastGroup = null;
+  s.tasks.forEach((t, i) => {
+    const grp = t._kind === "scored" ? "Hodnocené úlohy" : "Úvodní úlohy (nehodnotí se)";
+    if (grp !== lastGroup) { tbody.append(el("tr", { class: "group-row" }, el("td", { colspan: head.length, text: grp }))); lastGroup = grp; }
+    const p = attemptsOf(t), solved = taskSolved(t), on = solvedOn(t);
+    const sa = solvedAttempt(t), mv = sa ? movesIn(sa) : null, lim = num(t.limit_tahu);
+    let res;
+    if (isTrue(t.ukonceno_pravidlem)) res = el("span", { class: "badge serious" }, "!! ukončeno pravidlem");
+    else if (!solved) res = el("span", { class: "badge critical" }, "✕ nevyřešeno");
+    else if (on === 1) res = el("span", { class: "badge good" }, "✓ 1. pokus");
+    else res = el("span", { class: "badge warning" }, `✓ ${on ?? "?"}. pokus`);
+    const row = el("tr", { class: "task" + (t._kind !== "scored" ? " minor" : "") },
+      el("td", {}, el("span", { class: "caret", text: "▸" }), taskName(t, i)),
+      el("td", { class: "n", text: lim ? String(lim) : "–" }),
+      el("td", {}, seqLabel(pick(t, "spravna_odpoved"))),
+      el("td", {}, res),
+      el("td", { class: "n", text: String(p.length) }),
+      el("td", { class: "n" + (mv !== null && lim && mv > lim ? " over" : ""), text: mv === null ? "–" : String(mv) }),
+      el("td", { class: "n", text: fmtS(p[0] && p[0].cas_planovani_s) }),
+      el("td", { class: "n", text: fmtS(taskTime(t)) }),
+      el("td", { class: "n", text: t._kind === "scored" ? fmtVal(pick(t, "body_SH2")) : "–" }),
+      el("td", { class: "n", text: t._kind === "scored" ? fmtVal(pick(t, "body_KR")) : "–" }));
+    const detail = el("tr", { class: "detail", hidden: true }, el("td", { colspan: head.length }));
+    let built = false;
+    detail._build = () => { if (!built) { detail.firstChild.append(renderAttempts(p)); built = true; } };
+    row.addEventListener("click", () => {
+      detail._build();
+      detail.hidden = !detail.hidden; row.classList.toggle("open", !detail.hidden);
+    });
+    tbody.append(row, detail);
+  });
+  return el("section", { class: "panel tasks-panel" },
+    el("div", { class: "panel-head" }, el("h2", { text: "Úlohy a pokusy" }),
+      el("span", { class: "sub noprint", text: "Kliknutím na řádek zobrazíte pokusy, časovou osu a jednotlivé tahy" })),
+    el("div", { class: "tablebox" }, el("table", {},
+      el("thead", {}, el("tr", {}, head.map((h, j) => el("th", { class: [1, 4, 5, 6, 7, 8, 9].includes(j) ? "n" : null, text: h })))),
+      tbody)),
+    el("div", { class: "footnote", text: "Tahů = počet tahů v úspěšném pokusu (oranžově, pokud překročil limit). Plánování = od zobrazení cíle po první dotyk koule v 1. pokusu." }),
+    el("div", { class: "detail-legend" }, attemptLegend()));
+}
+
+function renderAttempts(pokusy) {
+  const box = el("div");
+  if (!pokusy.length) { box.append(el("div", { class: "sub", text: "Úloha neobsahuje žádné pokusy." })); return box; }
+  pokusy.forEach((p, i) => box.append(renderAttempt(p, i)));
+  box.append(attemptLegend());
+  return box;
+}
+function attemptLegend() {
+  return el("div", { class: "legend attempt-legend" },
+    el("span", {}, el("i", { style: "background:var(--plan)" }), "plánování"),
+    el("span", {}, el("i", { style: "background:var(--ball-green)" }), "tah (barva koule, zvednutí → položení)"),
+    el("span", {}, el("i", { style: "border:2px dashed var(--muted)" }), "zvednuto a vráceno"),
+    el("span", {}, "▼ dotek spodní koule"),
+    el("span", {}, "osa: sekundy od zobrazení cíle v daném pokusu"));
+}
+function outcomeBadge(p) {
+  const res = pick(p, "vysledek"), ok = isTrue(pick(p, "uspech"));
+  const txt = res !== undefined ? fmtVal(res) : (ok ? "vyřešeno" : "nevyřešeno");
+  let cls = ok ? "good" : "critical", ic = ok ? "✓" : "✕";
+  if (isReset(p)) { cls = "neutral"; ic = "↺"; }
+  else if (/překroč|limit|ukonč/i.test(txt)) { cls = "serious"; ic = "!!"; }
+  return el("span", { class: "badge " + cls }, ic + " " + txt);
+}
+function renderAttempt(p, i) {
+  const moves = arr(p.tahy), lifts = arr(p.zvednuti_bez_tahu), touches = arr(p.doteky_spodni_koule_s);
+  const stat = (lbl, val) => el("span", { class: "stat" }, lbl + " ", el("b", {}, val));
+  const card = el("div", { class: "attempt" },
+    el("div", { class: "head" },
+      el("h3", { text: `Pokus ${pick(p, "pokus") ?? i + 1}` }), outcomeBadge(p),
+      stat("plánování", fmtS(p.cas_planovani_s, 2)), stat("provedení", fmtS(p.cas_provedeni_s, 2)), stat("celkem", fmtS(p.celkovy_cas_s, 2)),
+      stat("tahů", fmtVal(movesIn(p))),
+      lifts.length ? stat("zvednuto a vráceno", String(lifts.length)) : null,
+      touches.length ? stat("doteky spodní koule", String(touches.length)) : null,
+      el("span", { class: "stat" }, "postup ", seqLabel(pick(p, "postup")))));
+  if (moves.length || lifts.length || touches.length || num(p.celkovy_cas_s) !== null) card.append(timeline(p));
+
+  const events = [];
+  moves.forEach(m => events.push({ t: num(m.cas_zvednuti_s), kind: "tah", m }));
+  lifts.forEach(l => events.push({ t: num(l.cas_zvednuti_s), kind: "lift", m: l }));
+  touches.forEach(v => events.push({ t: num(v), kind: "touch", m: v }));
+  events.sort((a, b) => (a.t ?? 1e9) - (b.t ?? 1e9));
+  if (events.length) {
+    const rows = events.map(e => {
+      const m = e.m;
+      if (e.kind === "tah") return el("tr", {},
+        el("td", {}, `${fmtVal(m.poradi)}. tah `, el("b", {}, seqLabel(m.tah))), el("td", {}, ballLabel(m.koule)),
+        el("td", { class: "n", text: `${fmtVal(m.z_koliku)} → ${fmtVal(m.na_kolik)}` }),
+        el("td", { class: "n", text: fmtS(m.cas_zvednuti_s, 2) }), el("td", { class: "n", text: fmtS(m.cas_polozeni_s, 2) }),
+        el("td", { class: "n", text: fmtS(m.doba_tahu_s, 2) }), el("td", { class: "n", text: fmtS(m.pauza_pred_tahem_s, 2) }));
+      if (e.kind === "lift") {
+        const a = num(m.cas_zvednuti_s), b = num(m.cas_vraceni_s);
+        return el("tr", {},
+          el("td", {}, el("span", { class: "badge neutral" }, "↺ zvednuto a vráceno")), el("td", {}, ballLabel(m.koule)),
+          el("td", { class: "n", text: `${fmtVal(m.kolik)} → ${fmtVal(m.kolik)}` }),
+          el("td", { class: "n", text: fmtS(a, 2) }), el("td", { class: "n", text: "vráceno " + fmtS(b, 2) }),
+          el("td", { class: "n", text: a !== null && b !== null ? fmtS(b - a, 2) : "–" }), el("td", { class: "n", text: "–" }));
+      }
+      return el("tr", {}, el("td", {}, el("span", { class: "badge neutral" }, "▼ dotek spodní koule")), el("td", { text: "–" }),
+        el("td", {}), el("td", { class: "n", text: fmtS(m, 2) }), el("td", {}), el("td", {}), el("td", {}));
+    });
+    card.append(el("details", {}, el("summary", { text: `Jednotlivé události (${events.length})` }),
+      el("div", { class: "tablebox" }, el("table", {},
+        el("thead", {}, el("tr", {}, ["Událost", "Koule", "Kolík", "Zvednutí", "Položení", "Doba tahu", "Pauza před tahem"]
+          .map((h, j) => el("th", { class: j >= 2 ? "n" : null, text: h })))),
+        el("tbody", {}, rows)))));
+  }
+  return card;
+}
+
+function timeline(p) {
+  const moves = arr(p.tahy), lifts = arr(p.zvednuti_bez_tahu);
+  const touches = arr(p.doteky_spodni_koule_s).map(num).filter(v => v !== null);
+  const plan = num(p.cas_planovani_s), total = num(p.celkovy_cas_s);
+  const tmax = Math.max(total || 0, plan || 0, ...moves.map(m => num(m.cas_polozeni_s) || 0),
+    ...lifts.map(l => num(l.cas_vraceni_s) || 0), ...touches, 0.5);
+  const step = niceStep(tmax, 12), axisMax = Math.ceil(tmax / step) * step;
+  const W = 1000, H = 74, L = 4, R = 14, top = 16, bh = 26;
+  const x = t => L + (W - L - R) * Math.max(0, t) / axisMax;
+  const g = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Časová osa pokusu" });
+  if (plan) {
+    const r = svg("rect", { x: x(0), y: top, width: x(plan) - x(0), height: bh, rx: 4, fill: "var(--plan)", class: "mark" });
+    tipOn(r, `plánování ${fmtS(plan, 2)}`); g.append(r);
+    if (x(plan) - x(0) > 80) g.append(svg("text", { x: x(0) + 8, y: top + 17, "font-size": 12, fill: "var(--muted)" }, "plánování"));
+  }
+  moves.forEach(m => {
+    const a = num(m.cas_zvednuti_s), b = num(m.cas_polozeni_s); if (a === null) return;
+    const bb = ball(m.koule), w = Math.max(3, x(b ?? a) - x(a) - 2);
+    const gg = svg("g", { class: "mark" }, svg("rect", { x: x(a), y: top, width: w, height: bh, rx: 4, fill: bb ? bb.css : "var(--muted)" }));
+    if (w > 34) gg.append(svg("text", { x: x(a) + w / 2, y: top + 17, "font-size": 12, fill: "#fff", "text-anchor": "middle", "font-weight": 600 }, fmtVal(m.tah)));
+    tipOn(gg, `${fmtVal(m.poradi)}. tah ${fmtVal(m.tah)} (${bb ? bb.name : fmtVal(m.koule)}): kolík ${fmtVal(m.z_koliku)} → ${fmtVal(m.na_kolik)}\n` +
+      `zvednutí ${fmtS(a, 2)} · položení ${fmtS(b, 2)}\ndoba tahu ${fmtS(m.doba_tahu_s, 2)} · pauza před tahem ${fmtS(m.pauza_pred_tahem_s, 2)}`);
+    g.append(gg);
+  });
+  lifts.forEach(l => {
+    const a = num(l.cas_zvednuti_s), b = num(l.cas_vraceni_s); if (a === null) return;
+    const bb = ball(l.koule);
+    const r = svg("rect", { x: x(a) + 1, y: top + 1, width: Math.max(3, x(b ?? a) - x(a) - 2), height: bh - 2, rx: 4,
+      fill: "var(--surface)", "fill-opacity": .5, stroke: bb ? bb.css : "var(--muted)", "stroke-width": 2, "stroke-dasharray": "5 3", class: "mark" });
+    tipOn(r, `zvednuto a vráceno: ${bb ? bb.name : fmtVal(l.koule)}, kolík ${fmtVal(l.kolik)}\nzvednutí ${fmtS(a, 2)} · vrácení ${fmtS(b, 2)}`);
+    g.append(r);
+  });
+  touches.forEach(t => {
+    const m = svg("path", { d: `M${x(t) - 6},${top - 12} L${x(t) + 6},${top - 12} L${x(t)},${top - 2} Z`, fill: "var(--muted)", class: "mark" });
+    tipOn(m, `dotek spodní koule ${fmtS(t, 2)}`); g.append(m);
+  });
+  const ay = top + bh + 8;
+  for (let t = 0; t <= axisMax + 1e-9; t += step) {
+    g.append(svg("line", { x1: x(t), x2: x(t), y1: ay - 2, y2: ay + 3, stroke: "var(--line-strong)" }));
+    g.append(svg("text", { x: x(t), y: ay + 16, "font-size": 11, fill: "var(--muted)", "text-anchor": t === 0 ? "start" : "middle" }, fmtNum(t, step < 1 ? 1 : 0) + " s"));
+  }
+  g.append(svg("line", { x1: x(0), x2: x(axisMax), y1: ay - 2, y2: ay - 2, stroke: "var(--line-strong)" }));
+  return g;
+}
+
+/* ---------- srovnání více probandů ---------- */
+function comparePanel() {
+  const head = ["Proband", "Zahájeno", "Stav", "SH2 hrubý", "SH2 vážený", "KR hrubý", "KR vážený", "Vyřešeno na 1. p.", "Plánování ⌀", "Čas úloh"];
+  const rows = state.sessions.map((s, i) => {
+    const r = s.raw, st = sessionStats(s), done = pick(r, "dokonceno");
+    return el("tr", { class: "task" + (i === state.current ? " open" : ""), onclick: () => { state.current = i; render(); scrollTo({ top: 0, behavior: "smooth" }); } },
+      el("td", {}, el("b", { text: fmtVal(r.id_probanda) })), el("td", { text: fmtVal(r.zahajeno) }),
+      el("td", {}, done === undefined ? "–" : isTrue(done) ? el("span", { class: "badge good" }, "✓ dokončen") : el("span", { class: "badge critical" }, "! nedokončen")),
+      el("td", { class: "n", text: fmtVal(r.SH2_hruby_skor) }), el("td", { class: "n", text: fmtVal(r.SH2_vazeny_skor) }),
+      el("td", { class: "n", text: fmtVal(r.KR_hruby_skor) }), el("td", { class: "n", text: fmtVal(r.KR_vazeny_skor) }),
+      el("td", { class: "n", text: `${st.firstTry} / ${st.n}` }), el("td", { class: "n", text: fmtS(st.planMean) }), el("td", { class: "n", text: fmtS(st.totalTime) }));
+  });
+  return el("section", { class: "panel noprint" },
+    el("div", { class: "panel-head" }, el("h2", { text: "Všechny načtené soubory" }), el("span", { class: "sub noprint", text: "kliknutím přepnete probanda" })),
+    el("div", { class: "tablebox" }, el("table", {},
+      el("thead", {}, el("tr", {}, head.map((h, j) => el("th", { class: j >= 3 ? "n" : null, text: h })))), el("tbody", {}, rows))));
+}
+
+/* ---------- export CSV ---------- */
+function exportCsv() {
+  const head = ["soubor", "id_probanda", "vek", "pohlavi", "test_dokoncen", "uloha", "typ_ulohy", "limit_tahu", "uloha_vyresena",
+    "vyreseno_v_pokusu", "ukonceno_pravidlem", "body_SH2", "body_KR", "pokus", "vysledek", "uspech", "pocet_tahu", "postup",
+    "cas_planovani_s", "cas_provedeni_s", "celkovy_cas_s", "zvednuto_a_vraceno", "doteky_spodni_koule"];
+  const c = v => {
+    if (v === undefined || v === null) return "";
+    if (typeof v === "number") return String(v).replace(".", ",");
+    if (typeof v === "boolean") return v ? "1" : "0";
+    const s = typeof v === "object" ? JSON.stringify(v) : String(v);
+    return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  const rows = [head];
+  for (const s of state.sessions) {
+    const r = s.raw;
+    s.tasks.forEach((t, i) => attemptsOf(t).forEach((p, j) => rows.push([
+      s.file, r.id_probanda, r.vek, r.pohlavi, r.dokonceno, taskName(t, i),
+      { scored: "hodnocena", practice: "cvicna", color: "kontrola_barev" }[t._kind], t.limit_tahu, taskSolved(t),
+      solvedOn(t), t.ukonceno_pravidlem, t.body_SH2, t.body_KR, pick(p, "pokus") ?? j + 1, p.vysledek, p.uspech,
+      movesIn(p), p.postup, num(p.cas_planovani_s), num(p.cas_provedeni_s), num(p.celkovy_cas_s),
+      arr(p.zvednuti_bez_tahu).length, arr(p.doteky_spodni_koule_s).length,
+    ].map(c))));
+  }
+  const blob = new Blob(["\uFEFF" + rows.map(r => r.join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = el("a", { href: URL.createObjectURL(blob), download: "ToL_pokusy_souhrn.csv" });
+  document.body.append(a); a.click(); a.remove();
+}
+</script>
+<script>
+/* ukázková data pro web (vizualizace.html?ukazka) */
+async function loadDemo() {
+  try {
+    const r = await fetch("ukazka.json");
+    const blob = await r.blob();
+    await loadFiles([new File([blob], "ukazka.json", { type: "application/json" })]);
+  } catch (e) { document.getElementById("errors").textContent = "Ukázková data se nepodařilo načíst."; }
+}
+new MutationObserver(() => { document.getElementById("demoLink").hidden = document.getElementById("drop").hidden; })
+  .observe(document.getElementById("drop"), { attributes: true, attributeFilter: ["hidden"] });
+if (/[?&]ukazka\b/.test(location.search)) loadDemo();
+</script>
+</body></html>
